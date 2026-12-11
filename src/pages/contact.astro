@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactForm from "../components/ContactForm.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, waLink } from "../data/site";
+const crumbs = [{ name: "Contact", href: "/contact/" }];
+const schema = [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact TABASSAM Decoration LLC" }];
+---
+<Base title="Contact & Site Visits — TABASSAM Decoration, Dubai & UAE" description="Book a site visit for gypsum ceilings, lighting or villa interiors in Dubai and the UAE. WhatsApp +971 50 530 0753 or send your details." crumbs={crumbs} schema={schema}>
+  <PageHero label="Contact" title="Every exceptional interior begins with <em>a conversation.</em>" lead="Send a few photos and your area on WhatsApp, or use the form. We reply with first thoughts and a visit date." image="hero" crumbs={crumbs} size="compact" />
+  <section class="section">
+    <div class="wrap ct-grid">
+      <div class="ct-info">
+        <a class="ct-wa" href={waLink()} target="_blank" rel="noopener" data-reveal>
+          <span class="ct-ic"><Icon name="whatsapp" /></span>
+          <span><small>Fastest reply</small><b>WhatsApp {SITE.phones[0].display}</b></span>
+        </a>
+        <dl class="ct-list" data-reveal>
+          {SITE.phones.map((p) => <div><dt>{p.label}</dt><dd><a href={`tel:${p.tel}`}>{p.display}</a></dd></div>)}
+          <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+          <div><dt>Studio</dt><dd>{SITE.address.street ? `${SITE.address.street}, ` : ""}{SITE.address.locality}, UAE</dd></div>
+          <div><dt>Serving</dt><dd>Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah &amp; across the UAE</dd></div>
+          {SITE.hours && <div><dt>Hours</dt><dd>{SITE.hours}</dd></div>}
+        </dl>
+        <a class="link-u" href={SITE.mapsUrl} target="_blank" rel="noopener" data-reveal>Open in Google Maps <Icon name="arrow-up" /></a>
+      </div>
+      <div class="ct-form" data-reveal>
+        <h2>Request a site visit</h2>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ct-grid { display: grid; gap: 4rem; }
+  .ct-grid > * { min-width: 0; }
+  @media (min-width: 950px) { .ct-grid { grid-template-columns: 1fr 1.2fr; gap: 7rem; } }
+  .ct-wa { display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem; background: var(--navy); color: var(--paper); transition: background .5s; }
+  .ct-wa:hover { background: var(--navy-2); }
+  .ct-ic { width: 3.4rem; height: 3.4rem; display: grid; place-items: center; background: var(--gold); color: var(--navy); flex: none; }
+  .ct-ic :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .ct-wa small { display: block; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .ct-wa b { font-family: var(--serif); font-weight: 500; font-size: clamp(1.2rem, 1rem + 1vw, 1.5rem); }
+  .ct-list { margin: 2.4rem 0; border-top: 1px solid var(--line); }
+  .ct-list div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .ct-list dt { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-top: .3rem; }
+  .ct-list dd { margin: 0; font-size: 1.02rem; min-width: 0; overflow-wrap: anywhere; }
+  .ct-list a:hover { color: var(--gold-deep); }
+  .ct-form { background: var(--paper-2); padding: clamp(1.6rem, 4vw, 3.4rem); }
+  .ct-form h2 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.8rem); margin-bottom: 1.2rem; }
+</style>

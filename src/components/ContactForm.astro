@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import { SERVICES } from "../data/services";
+import { AREAS } from "../data/content";
+import { SITE } from "../data/site";
+interface Props { dark?: boolean; preset?: string }
+const { dark = false, preset } = Astro.props;
+---
+<form class:list={["c-form", { "on-dark": dark }]} data-wa-form data-wa={SITE.whatsapp} novalidate>
+  <div class="c-grid">
+    <div class="field"><input id="cf-name" name="name" placeholder=" " required autocomplete="name" /><label for="cf-name">Your name</label></div>
+    <div class="field"><input id="cf-phone" name="phone" placeholder=" " required inputmode="tel" autocomplete="tel" /><label for="cf-phone">Phone / WhatsApp</label></div>
+    <div class="field">
+      <select id="cf-service" name="service">
+        <option value="">Not sure yet</option>
+        {SERVICES.map((s) => <option selected={preset === s.slug}>{s.title}</option>)}
+      </select>
+      <label for="cf-service">Service</label><Icon name="chev" class="chev" />
+    </div>
+    <div class="field">
+      <select id="cf-area" name="area">
+        <option value="">Select area</option>
+        {AREAS.map((a) => <option>{a.name}</option>)}
+        <option>Other</option>
+      </select>
+      <label for="cf-area">Area</label><Icon name="chev" class="chev" />
+    </div>
+    <div class="field full"><textarea id="cf-msg" name="message" rows="3" placeholder=" "></textarea><label for="cf-msg">Tell us about the space (optional)</label></div>
+  </div>
+  <p class="c-note">Your details open in WhatsApp as a ready message — nothing is stored on this website.</p>
+  <button class="btn gold" type="submit"><Icon name="whatsapp" /> Send on WhatsApp</button>
+  <p class="c-err" role="alert" hidden>Please add your name and phone number.</p>
+</form>
+<style>
+  .c-form { display: grid; gap: 1.8rem; }
+  .c-grid { display: grid; gap: 1rem 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .c-grid { grid-template-columns: 1fr 1fr; } .full { grid-column: 1 / -1; } }
+  .c-note { font-size: .8rem; color: var(--muted); }
+  .on-dark .c-note { color: rgba(248,246,241,.5); }
+  .c-form .btn { justify-self: start; }
+  .c-err { color: #c0563b; font-size: .85rem; }
+  .c-form.on-dark { background: transparent; }
+</style>

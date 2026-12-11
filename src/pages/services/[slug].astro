@@ -1,0 +1,127 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Img from "../../components/Img.astro";
+import Icon from "../../components/Icon.astro";
+import FaqList from "../../components/FaqList.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import { SERVICES, serviceBySlug, type Service } from "../../data/services";
+import { AREAS } from "../../data/content";
+import { SITE, u, waLink } from "../../data/site";
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const related = s.related.map(serviceBySlug).filter(Boolean) as Service[];
+const crumbs = [{ name: "Services", href: "/services/" }, { name: s.title, href: `/services/${s.slug}/` }];
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const schema = [
+  {
+    "@context": "https://schema.org", "@type": "Service", name: s.seoTitle, serviceType: s.title, description: s.seoDescription, url,
+    provider: { "@type": "HomeAndConstructionBusiness", name: SITE.name, telephone: SITE.phones[0].tel },
+    areaServed: [{ "@type": "City", name: "Dubai" }, { "@type": "Country", name: "United Arab Emirates" }],
+    hasOfferCatalog: { "@type": "OfferCatalog", name: s.title, itemListElement: s.includes.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x } })) },
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+];
+const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai").slice(0, 8);
+---
+<Base image={`/og/og-${s.image}.jpg`} title={s.seoTitle} description={s.seoDescription} crumbs={crumbs} schema={schema}>
+  <PageHero label={`Service · ${s.group}`} title={s.title} lead={s.lead} image={s.image} crumbs={crumbs}>
+    <div class="ph-cta" data-reveal style="--d:.5s">
+      <a class="btn gold" href={waLink(`Hello TABASSAM, I'm interested in ${s.title}. Can we arrange a site visit?`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {s.cta}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap sv-grid">
+      <div class="prose">
+        <p class="label" data-reveal>Overview</p>
+        {s.body.map((p, i) => <p class:list={{ "sv-first serif": i === 0 }} data-reveal>{p}</p>)}
+      </div>
+      <aside class="sv-aside" data-reveal>
+        <h2 class="sv-h">What's included</h2>
+        <ul class="ticks">{s.includes.map((x) => <li>{x}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div><p class="label" data-reveal>Our process</p><h2 data-split>How we deliver <em>{s.title.toLowerCase()}.</em></h2></div>
+        <p class="lead on-dark" data-reveal>Each stage is checked before the next one begins — that is how the finish stays clean for years, not weeks.</p>
+      </div>
+      <ol class="sv-steps">
+        {s.process.map((p, i) => <li data-reveal style={`--d:${i * 0.06}s`}><span class="num">{String(i + 1).padStart(2, "0")}</span><b>{p}</b></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap sv-media-row">
+      <div class="media img-reveal ratio-32" data-parallax><Img k={s.image} sizes="(min-width: 900px) 60vw, 100vw" /></div>
+      <div class="stack">
+        <p class="label" data-reveal>Where</p>
+        <h2 class="sv-h2" data-split>{s.title} across <em>Dubai</em> and the UAE.</h2>
+        <ul class="chips" data-reveal>{dubaiAreas.map((a) => <li><a href={u(`/areas/${a.slug}/`)}>{a.name}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-stone">
+    <div class="wrap faq-grid">
+      <div><p class="label" data-reveal>Questions</p><h2 data-split>{s.title}: <em>answered.</em></h2></div>
+      <FaqList faqs={s.faqs} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-reveal>Often combined with</p>
+      <div class="rel-grid mt-3">
+        {related.map((r) => (
+          <a class="rel" href={u(`/services/${r.slug}/`)} data-reveal>
+            <div class="media ratio-32"><Img k={r.image} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <h3>{r.title}</h3><p>{r.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="wrap contact-grid">
+      <div><p class="label" data-reveal>Book a site visit</p><h2 data-split>{s.cta}.</h2><p class="lead on-dark mt-2" data-reveal>Send a few photos and your area. We reply with first thoughts and a visit date.</p></div>
+      <div data-reveal><ContactForm dark preset={s.slug} /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ph-cta { margin-top: 2rem; }
+  .sv-grid { display: grid; gap: 4rem; }
+  @media (min-width: 1000px) { .sv-grid { grid-template-columns: 1.4fr 1fr; gap: 7rem; } }
+  .sv-first { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem) !important; line-height: 1.3 !important; color: var(--navy) !important; }
+  .sv-h { font-size: 2rem; margin-bottom: 1.4rem; }
+  .sv-aside { align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .sv-steps { padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); border-top: 1px solid var(--line-inv); }
+  .sv-steps li { list-style: none; padding: 2rem 1.4rem 2rem 0; border-bottom: 1px solid var(--line-inv); display: grid; gap: .8rem; }
+  .sv-steps b { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; }
+  .sv-media-row { display: grid; gap: 3rem; align-items: end; }
+  @media (min-width: 900px) { .sv-media-row { grid-template-columns: 1.5fr 1fr; gap: 5rem; } }
+  .sv-h2 { font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); }
+  .chips a:hover { color: var(--gold-deep); }
+  .faq-grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1.5fr; gap: 6rem; } }
+  .faq-grid h2 { margin-top: 1.4rem; }
+  .rel-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .rel { display: grid; gap: .8rem; }
+  .rel h3 { font-size: 1.8rem; margin-top: .4rem; }
+  .rel p { color: var(--muted); font-size: .95rem; }
+  .rel .media :global(img) { transition: transform 1.4s var(--ease); }
+  .rel:hover .media :global(img) { transform: scale(1.05); }
+  .contact-grid { display: grid; gap: 4rem; }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1.1fr; gap: 7rem; } }
+  .contact-grid h2 { margin-top: 1.4rem; }
+</style>

@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Img from "../../components/Img.astro";
+import Icon from "../../components/Icon.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PROJECTS, type Project } from "../../data/content";
+import { u } from "../../data/site";
+export function getStaticPaths() {
+  return PROJECTS.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
+}
+const { p, next } = Astro.props as { p: Project; next: Project };
+const crumbs = [{ name: "Projects", href: "/projects/" }, { name: p.title, href: `/projects/${p.slug}/` }];
+const schema = [{ "@context": "https://schema.org", "@type": "CreativeWork", name: p.title, description: p.summary, genre: p.kind, creator: { "@type": "Organization", name: "TABASSAM Decoration LLC" } }];
+---
+<Base image={`/og/og-${p.image}.jpg`} title={`${p.title} — ${p.kind}`} description={p.summary} crumbs={crumbs} schema={schema}>
+  <PageHero label={`${p.category} · ${p.kind}`} title={p.title} lead={p.summary} image={p.image} crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap pd-grid">
+      <dl class="pd-facts" data-reveal>
+        <div><dt>Location</dt><dd>{p.location}</dd></div>
+        {p.details.map((d) => <div><dt>{d.k}</dt><dd>{d.v}</dd></div>)}
+        <div><dt>Type</dt><dd>{p.kind}</dd></div>
+      </dl>
+      <div class="prose">
+        <p class="label" data-reveal>The brief</p>
+        <p class="serif pd-brief" data-reveal>{p.brief}</p>
+        <p class="label mt-2" data-reveal>The approach</p>
+        {p.approach.map((a) => <p data-reveal>{a}</p>)}
+        <p class="label mt-2" data-reveal>Scope</p>
+        <ul class="chips" data-reveal>{p.scope.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section on-stone">
+    <div class="wrap pd-gal">
+      {p.gallery.map((g, i) => <div class:list={["media img-reveal", i === 0 ? "big" : "ratio-45"]} data-parallax><Img k={g} sizes="(min-width: 900px) 50vw, 100vw" /></div>)}
+    </div>
+  </section>
+  <a class="pd-next on-dark" href={u(`/projects/${next.slug}/`)} data-cursor="view" data-cursor-text="NEXT">
+    <div class="wrap"><p class="label">Next study</p><h2 data-split>{next.title}</h2><Icon name="arrow" class="pd-arrow" /></div>
+  </a>
+  <CtaBand />
+</Base>
+<style>
+  .pd-grid { display: grid; gap: 4rem; }
+  @media (min-width: 900px) { .pd-grid { grid-template-columns: 1fr 2fr; gap: 7rem; } }
+  .pd-facts { display: grid; align-content: start; border-top: 1px solid var(--line); }
+  .pd-facts div { display: grid; grid-template-columns: 7rem 1fr; padding: 1.1rem 0; border-bottom: 1px solid var(--line); gap: 1rem; }
+  .pd-facts dt { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-top: .25rem; }
+  .pd-facts dd { margin: 0; font-family: var(--serif); font-size: 1.25rem; }
+  .pd-brief { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.3rem) !important; line-height: 1.25 !important; color: var(--navy) !important; }
+  .pd-gal { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .pd-gal { grid-template-columns: 1fr 1fr; } .pd-gal .big { grid-column: 1 / -1; aspect-ratio: 16/8; } }
+  .pd-gal .big { aspect-ratio: 4/3; }
+  .pd-next { display: block; padding-block: clamp(5rem, 10vw, 9rem); }
+  .pd-next .wrap { position: relative; }
+  .pd-next h2 { font-size: var(--fs-display); margin-top: 1.4rem; max-width: 14ch; transition: color .5s; }
+  .pd-next:hover h2 { color: var(--gold-soft); }
+  .pd-next :global(.pd-arrow) { position: absolute; right: var(--pad); bottom: 0; width: clamp(3rem, 6vw, 5rem); height: auto; color: var(--gold); transition: transform .7s var(--ease); }
+  .pd-next:hover :global(.pd-arrow) { transform: translateX(1rem); }
+</style>

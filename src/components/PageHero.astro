@@ -1,0 +1,24 @@
+---
+import Img from "./Img.astro";
+import { u, type ImgKey } from "../data/site";
+interface Props { label: string; title: string; lead?: string; image?: ImgKey; crumbs?: { name: string; href: string }[]; size?: "full" | "compact" | "plain" }
+const { label, title, lead, image, crumbs = [], size = "full" } = Astro.props;
+---
+<section class:list={["page-hero", { compact: size === "compact", plain: size === "plain" || !image }]} data-hero>
+  {image && (
+    <div class="ph-media" data-parallax-hero><Img k={image} eager /></div>
+  )}
+  {image && <div class="ph-shade"></div>}
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb"><ol class="crumbs">
+        <li><a href={u("/")}>Home</a></li>
+        {crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={u(c.href)}>{c.name}</a>}</li>)}
+      </ol></nav>
+    )}
+    <p class="label mt-3" data-reveal>{label}</p>
+    <h1 data-split set:html={title} />
+    {lead && <p class="lead" data-reveal style="--d:.35s">{lead}</p>}
+    <slot />
+  </div>
+</section>

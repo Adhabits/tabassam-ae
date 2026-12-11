@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import FaqList from "../components/FaqList.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { FAQS } from "../data/content";
+import { SERVICES } from "../data/services";
+const crumbs = [{ name: "FAQ", href: "/faq/" }];
+const svcFaqs = SERVICES.slice(0, 4).flatMap((s) => s.faqs.slice(0, 2));
+const all = [...FAQS, ...svcFaqs];
+const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
+---
+<Base title="FAQ — Gypsum Ceilings, Lighting & Interiors in Dubai" description="Answers about gypsum ceiling cost, timelines, cracks, lighting, site visits and working in occupied villas in Dubai and the UAE." crumbs={crumbs} schema={schema}>
+  <PageHero label="FAQ" title="Clear answers, <em>before work begins.</em>" crumbs={crumbs} />
+  <section class="section" style="padding-top:2rem">
+    <div class="wrap faq-wrap">
+      <div><p class="label" data-reveal>General</p></div>
+      <FaqList faqs={FAQS} />
+      <div class="mt-4"><p class="label" data-reveal>Ceilings &amp; lighting</p></div>
+      <FaqList faqs={svcFaqs} open={-1} />
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .faq-wrap { display: grid; gap: 1.6rem; max-width: 1000px; }
+</style>

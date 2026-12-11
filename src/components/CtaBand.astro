@@ -1,0 +1,19 @@
+---
+import Img from "./Img.astro";
+import Icon from "./Icon.astro";
+import { u, waLink, type ImgKey } from "../data/site";
+interface Props { title?: string; text?: string; image?: ImgKey }
+const { title = "Every exceptional interior begins with <em>a conversation.</em>", text = "Send us a few photos of your space on WhatsApp. We reply with first thoughts and arrange a site visit anywhere in Dubai and the UAE.", image = "salon" } = Astro.props;
+---
+<section class="cta-band">
+  <div class="cta-bg" data-parallax><Img k={image} alt="" /></div>
+  <div class="wrap">
+    <p class="label" style="color:var(--gold)" data-reveal>Begin</p>
+    <h2 data-split set:html={title} />
+    <p class="lead on-dark" data-reveal>{text}</p>
+    <div class="actions" data-reveal style="--d:.2s">
+      <a class="btn gold" href={waLink()} target="_blank" rel="noopener" data-track="whatsapp-cta"><Icon name="whatsapp" /> WhatsApp us</a>
+      <a class="btn ghost light" href={u("/contact/")}>Book a site visit <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>

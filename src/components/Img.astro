@@ -1,0 +1,10 @@
+---
+import { IMG, IMG_ALT, IMG_SIZE, u, type ImgKey } from "../data/site";
+interface Props { k: ImgKey; alt?: string; eager?: boolean; sizes?: string; class?: string }
+const { k, alt, eager = false, sizes = "100vw", class: cls } = Astro.props;
+const [w, h] = IMG_SIZE[k];
+---
+<picture class={cls}>
+  <source srcset={u(`${IMG[k]}.webp`)} type="image/webp" sizes={sizes} />
+  <img src={u(`${IMG[k]}.jpg`)} alt={alt ?? IMG_ALT[k]} width={w} height={h} loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={eager ? "high" : "auto"} />
+</picture>

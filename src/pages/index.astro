@@ -1,0 +1,394 @@
+---
+import Base from "../layouts/Base.astro";
+import Img from "../components/Img.astro";
+import Icon from "../components/Icon.astro";
+import FaqList from "../components/FaqList.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { SITE, u, waLink, yearsOfCraft, IMG } from "../data/site";
+import { SERVICES } from "../data/services";
+import { PROJECTS, PROCESS, FAQS, AREAS, CRAFT_WORDS, REVIEWS } from "../data/content";
+
+const years = yearsOfCraft();
+const featured = ["gypsum-ceiling-dubai", "custom-ceiling-design", "lighting-integration", "false-ceiling-dubai", "decorative-wall-panels", "luxury-villa-decoration-dubai", "renovation-finishing", "interior-fit-out-dubai"]
+  .map((s) => SERVICES.find((x) => x.slug === s)!);
+const homeFaqs = FAQS.slice(0, 5);
+const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai" && a.slug !== "dubai");
+const layers = [
+  ["Concrete slab", "The structure everything hangs from."],
+  ["Suspension hangers", "Adjustable rods set the exact level, to the millimetre."],
+  ["Main channels", "Galvanised steel carries the load."],
+  ["Furring grid", "A tight grid so the board never sags."],
+  ["Gypsum board", "Moisture-resistant board where kitchens and bathrooms need it."],
+  ["Tape & joints", "Tape and multiple coats on every joint — where cracks are prevented."],
+  ["Cove & LED", "A hidden step for warm 2700–3000K light."],
+  ["Finish", "Sanded, primed, painted — and checked under a low-angle light."],
+];
+const schema = [
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  { "@context": "https://schema.org", "@type": "ItemList", name: "Interior services", itemListElement: SERVICES.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${Astro.site}${u(`/services/${s.slug}/`).replace(/^\//, "")}` })) },
+];
+---
+<Base
+  title="Gypsum Ceilings & Luxury Villa Interiors in Dubai | TABASSAM Decoration"
+  description="Sculpted gypsum ceilings, concealed cove lighting and luxury villa interiors in Dubai and across the UAE. TABASSAM Decoration LLC — crafting since 2006."
+  schema={schema}
+  preload
+>
+  <!-- ═════════ HERO ═════════ -->
+  <section class="hero" data-hero>
+    <div class="hero-stage" data-hero3d>
+      <Img k="hero" eager class="hero-fallback" alt="Villa living room with a three-tier gypsum ceiling and warm concealed light" />
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-inner">
+      <p class="label" data-reveal>Gypsum ceilings · Light · Fit-out — Dubai &amp; UAE</p>
+      <h1 data-split>Ceilings that turn <em>light</em> into architecture.</h1>
+      <p class="lead" data-reveal style="--d:.5s">TABASSAM designs and builds sculpted gypsum ceilings, concealed lighting and complete villa interiors — with {years} years of UAE craftsmanship behind every line.</p>
+      <div class="hero-cta" data-reveal style="--d:.65s">
+        <a class="btn gold" href={u("/contact/")} data-magnetic>Book a site visit <Icon name="arrow" /></a>
+        <a class="btn ghost light" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-foot wrap">
+      <span class="hf-since" data-reveal style="--d:.9s">Since 2006 · Ras Al Khaimah → Dubai</span>
+      <button class="switch" data-light-switch aria-pressed="false" data-reveal style="--d:1s">
+        <span class="sw-track"><span class="sw-knob"></span></span>
+        <span class="sw-text"><b>Lights</b><small>Switch the ceiling on &amp; off</small></span>
+      </button>
+      <a href="#intro" class="hf-scroll" data-reveal style="--d:1.1s">Scroll<i></i></a>
+    </div>
+  </section>
+
+  <!-- ═════════ MARQUEE ═════════ -->
+  <div class="marquee on-dark" aria-hidden="true">
+    <div class="marquee-track">
+      {[...CRAFT_WORDS, ...CRAFT_WORDS].map((w) => <span>{w}</span>)}
+    </div>
+  </div>
+
+  <!-- ═════════ INTRO ═════════ -->
+  <section class="section intro" id="intro">
+    <div class="wrap">
+      <p class="label" data-reveal>The studio</p>
+      <p class="intro-text serif" data-scrub-words>
+        For {years} years we have shaped the one surface every guest looks at and nobody touches. Ceilings, walls and light — planned with patience, built with precision, and switched on together with you.
+      </p>
+      <div class="stats">
+        <div data-reveal><b class="serif">2006</b><span>Founded in Ras Al Khaimah</span></div>
+        <div data-reveal style="--d:.08s"><b class="serif"><span data-count={years}>{years}</span>+</b><span>Years of interior craft</span></div>
+        <div data-reveal style="--d:.16s"><b class="serif"><span data-count={SERVICES.length}>{SERVICES.length}</span></b><span>Specialist services</span></div>
+        <div data-reveal style="--d:.24s"><b class="serif">UAE</b><span>Dubai, Abu Dhabi, Sharjah, RAK &amp; beyond</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ SERVICES ═════════ -->
+  <section class="section on-stone services" id="services">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <p class="label" data-reveal>What we do</p>
+          <h2 data-split>Specialists in the <em>fifth wall.</em></h2>
+        </div>
+        <p class="lead" data-reveal>Ceilings first — because they shape light, proportion and mood more than any other surface. Then the walls, the lighting and the finish, so the whole room speaks one language.</p>
+      </div>
+      <div class="svc-list">
+        {featured.map((s, i) => (
+          <a class="svc-row" href={u(`/services/${s.slug}/`)} data-img={u(`${IMG[s.image]}.webp`)} data-reveal style={`--d:${i * 0.04}s`}>
+            <span class="num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="arrow"><Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <div class="mt-3" data-reveal><a class="link-u" href={u("/services/")}>All {SERVICES.length} services <Icon name="arrow" /></a></div>
+    </div>
+    <div class="svc-preview" aria-hidden="true"><img alt="" src={u(`${IMG.ceiling}.webp`)} /></div>
+  </section>
+
+  <!-- ═════════ ANATOMY (3D) ═════════ -->
+  <section class="anatomy on-deep" data-anatomy aria-labelledby="an-title">
+    <div class="an-grid wrap">
+      <div class="an-copy">
+        <p class="label">Anatomy of a ceiling</p>
+        <h2 id="an-title" class="an-title">What you never see is <em>why it never cracks.</em></h2>
+        <ol class="an-list">
+          {layers.map(([t, d], i) => (
+            <li data-layer={i}><span class="num">{String(i + 1).padStart(2, "0")}</span><div><b>{t}</b><p>{d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <div class="an-stage" data-anatomy-stage>
+        <div class="an-hint">Scroll to take it apart</div>
+      </div>
+      <div class="an-progress"><i data-an-progress></i></div>
+    </div>
+  </section>
+
+  <!-- ═════════ WORK (horizontal) ═════════ -->
+  <section class="work" data-hscroll>
+    <div class="work-track" data-htrack>
+      <div class="work-intro">
+        <p class="label" data-reveal>Selected studies</p>
+        <h2 data-split>Rooms where the ceiling <em>leads.</em></h2>
+        <p class="lead" data-reveal>Visual studies of the TABASSAM design language — layered trays, sculpted rings, precise junctions. Photographs of completed client projects are added here as they are documented.</p>
+        <a class="link-u mt-2" href={u("/projects/")} data-reveal>View all <Icon name="arrow" /></a>
+      </div>
+      {PROJECTS.map((p, i) => (
+        <a class="work-card" href={u(`/projects/${p.slug}/`)} data-cursor="view">
+          <div class="media"><Img k={p.image} sizes="(min-width: 900px) 40vw, 90vw" /></div>
+          <div class="wc-meta"><span class="num">{String(i + 1).padStart(2, "0")}</span><span>{p.category} · {p.kind}</span></div>
+          <h3>{p.title}</h3>
+        </a>
+      ))}
+      <div class="work-end">
+        <p class="serif">Your room could be the next study.</p>
+        <a class="btn gold" href={waLink("Hello TABASSAM, I would like to discuss my room. Here are some photos:")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Send us photos</a>
+      </div>
+    </div>
+    <div class="work-progress"><i data-hprogress></i></div>
+  </section>
+
+  <!-- ═════════ PROCESS ═════════ -->
+  <section class="section process">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <p class="label" data-reveal>How it works</p>
+          <h2 data-split>Six calm steps from <em>first message</em> to lights on.</h2>
+        </div>
+        <p class="lead" data-reveal>No surprises, no disappearing contractors. A clear programme, a clean site and one team responsible for the finish.</p>
+      </div>
+      <div class="steps">
+        <div class="steps-line"><i data-draw-line></i></div>
+        {PROCESS.map((s, i) => (
+          <div class="step" data-reveal style={`--d:${(i % 2) * 0.1}s`}>
+            <span class="num">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ WHY ═════════ -->
+  <section class="section on-dark why">
+    <div class="wrap why-grid">
+      <div class="why-media">
+        <div class="media img-reveal ratio-34" data-parallax><Img k="detail" sizes="(min-width: 900px) 45vw, 100vw" /></div>
+        <div class="why-badge serif" data-speed="-0.6"><b>{years}</b><span>years of<br />UAE craft</span></div>
+      </div>
+      <div>
+        <p class="label" data-reveal>Why TABASSAM</p>
+        <h2 data-split>Luxury is felt in the <em>junctions.</em></h2>
+        <ul class="why-list">
+          <li data-reveal><span class="num">i.</span><div><b>One team, one standard</b><p>Ceilings, walls, light and finish by the same hands — so the details meet properly.</p></div></li>
+          <li data-reveal><span class="num">ii.</span><div><b>Built not to crack</b><p>Galvanised framing, taped joints and multiple coats. The steps others skip are where we spend our time.</p></div></li>
+          <li data-reveal><span class="num">iii.</span><div><b>Light-first design</b><p>We plan where the light hides before we draw the ceiling. That is why our rooms glow instead of glare.</p></div></li>
+          <li data-reveal><span class="num">iv.</span><div><b>Respect for your home</b><p>Protection, daily cleaning and phased work so families can often stay at home.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ AREAS ═════════ -->
+  <section class="section areas">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <p class="label" data-reveal>Where we work</p>
+          <h2 data-split>From Ras Al Khaimah to <em>every Dubai community.</em></h2>
+        </div>
+        <p class="lead" data-reveal>New handovers, established villas and commercial spaces — we visit, measure and plan on site.</p>
+      </div>
+      <ul class="area-cloud">
+        {dubaiAreas.map((a, i) => <li data-reveal style={`--d:${i * 0.04}s`}><a href={u(`/areas/${a.slug}/`)}>{a.name}<sup>Dubai</sup></a></li>)}
+        {AREAS.filter((a) => a.emirate !== "Dubai").map((a) => <li data-reveal><a href={u(`/areas/${a.slug}/`)}>{a.name}<sup>UAE</sup></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {REVIEWS.length > 0 && (
+    <section class="section on-stone">
+      <div class="wrap">
+        <p class="label" data-reveal>Client words</p>
+        <div class="card-grid mt-3">
+          {REVIEWS.map((r) => (
+            <figure class="stack" data-reveal>
+              <blockquote class="serif" style="font-size:1.6rem;line-height:1.3">“{r.text}”</blockquote>
+              <figcaption class="label">{r.name} · {r.area} · {r.source}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═════════ FAQ ═════════ -->
+  <section class="section on-stone faq-home">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="label" data-reveal>Questions</p>
+        <h2 data-split>Clear answers, <em>before work begins.</em></h2>
+        <a class="link-u mt-2" href={u("/faq/")} data-reveal>All questions <Icon name="arrow" /></a>
+      </div>
+      <FaqList faqs={homeFaqs} />
+    </div>
+  </section>
+
+  <!-- ═════════ CONTACT ═════════ -->
+  <section class="section on-dark contact-home" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="label" data-reveal>Book a site visit</p>
+        <h2 data-split>Every exceptional interior begins with <em>a conversation.</em></h2>
+        <p class="lead on-dark mt-2" data-reveal>Tell us about the space. We reply on WhatsApp, share first thoughts and arrange a visit anywhere in Dubai and the UAE.</p>
+        <ul class="c-direct" data-reveal>
+          {SITE.phones.map((p) => <li><Icon name="phone" /><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
+          <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><Icon name="pin" /><span>{SITE.address.locality}, UAE — serving Dubai &amp; all emirates</span></li>
+        </ul>
+      </div>
+      <div data-reveal><ContactForm dark /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { position: relative; height: 100svh; min-height: 640px; color: var(--paper); background: #05101f; overflow: hidden; }
+  .hero-stage { position: absolute; inset: 0; }
+  .hero-stage :global(.hero-fallback), .hero-stage :global(.hero-fallback img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-stage :global(canvas) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 1.6s var(--ease); }
+  .hero-stage:global(.is-live) :global(canvas) { opacity: 1; }
+  .hero-shade { position: absolute; inset: 0; pointer-events: none; background:
+      linear-gradient(90deg, rgba(4,15,34,.88) 0%, rgba(4,15,34,.55) 38%, rgba(4,15,34,0) 68%),
+      linear-gradient(0deg, rgba(4,15,34,.85) 0%, rgba(4,15,34,0) 30%),
+      linear-gradient(180deg, rgba(4,15,34,.6) 0%, rgba(4,15,34,0) 22%); }
+  @media (max-width: 760px) { .hero-shade { background: linear-gradient(180deg, rgba(4,15,34,.75) 0%, rgba(4,15,34,.55) 45%, rgba(4,15,34,.9) 100%); } }
+  .hero-inner { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: var(--header-h); padding-bottom: 7rem; }
+  .hero h1 { font-size: var(--fs-hero); max-width: 11ch; margin: 1.6rem 0 1.8rem; line-height: .94; }
+  .hero h1 em { color: var(--gold-soft); }
+  .hero .label { color: var(--gold); }
+  .hero .lead { color: rgba(248,246,241,.78); max-width: 33rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.4rem; }
+  .hero-foot { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-bottom: 2rem; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(248,246,241,.6); }
+  .hf-scroll { display: none; align-items: center; gap: .9rem; }
+  .hf-scroll i { width: 1px; height: 46px; background: rgba(248,246,241,.3); position: relative; overflow: hidden; }
+  .hf-scroll i::after { content: ""; position: absolute; inset: 0; background: var(--gold); animation: drip 2.4s var(--ease-in-out) infinite; }
+  @keyframes drip { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+  @media (min-width: 900px) { .hf-scroll { display: inline-flex; } }
+  .hf-since { display: none; }
+  @media (min-width: 700px) { .hf-since { display: block; } }
+  .switch { display: inline-flex; align-items: center; gap: 1rem; text-align: left; color: var(--paper); padding: .6rem .9rem .6rem .6rem; border: 1px solid rgba(248,246,241,.18); background: rgba(4,15,34,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .sw-track { width: 54px; height: 28px; border-radius: 99px; border: 1px solid rgba(248,246,241,.35); position: relative; transition: background .6s var(--ease), border-color .6s; }
+  .sw-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: rgba(248,246,241,.8); transition: transform .6s var(--ease), background .6s, box-shadow .6s; }
+  .switch.is-on .sw-track { background: rgba(200,167,90,.25); border-color: var(--gold); }
+  .switch.is-on .sw-knob { transform: translateX(26px); background: var(--gold-soft); box-shadow: 0 0 18px 4px rgba(227,205,145,.6); }
+  .sw-text { display: grid; line-height: 1.3; }
+  .sw-text b { font-size: .7rem; letter-spacing: .22em; color: var(--paper); }
+  .sw-text small { font-size: .6rem; letter-spacing: .1em; text-transform: none; color: rgba(248,246,241,.55); }
+
+  /* INTRO */
+  .intro-text { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.9rem); line-height: 1.16; letter-spacing: -.015em; margin: 2.4rem 0 clamp(4rem, 8vw, 7rem); max-width: 24ch; color: var(--navy); }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4rem 2rem; border-top: 1px solid var(--line); padding-top: 2.4rem; }
+  @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stats b { display: block; font-size: clamp(2.8rem, 2rem + 2.4vw, 4.6rem); font-weight: 500; line-height: 1; color: var(--navy); }
+  .stats span { display: block; margin-top: .8rem; font-size: .85rem; color: var(--muted); max-width: 14rem; }
+
+  /* ANATOMY */
+  .anatomy { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
+  .an-grid { height: 100%; display: grid; grid-template-rows: auto 1fr; padding-top: calc(var(--header-h) + 1rem); padding-bottom: 2rem; gap: 1rem; position: relative; }
+  @media (min-width: 900px) { .an-grid { grid-template-columns: minmax(320px, 0.9fr) 1.4fr; grid-template-rows: 1fr; align-items: center; padding-top: 0; } }
+  .an-title { font-size: clamp(1.9rem, 1.3rem + 2vw, 3.4rem); margin: 1.2rem 0 1.8rem; max-width: 14ch; }
+  .an-title em { color: var(--gold-soft); }
+  .an-list { padding: 0; display: grid; gap: .2rem; counter-reset: l; }
+  .an-list li { list-style: none; display: grid; grid-template-columns: 2.6rem 1fr; gap: .4rem; padding: .55rem 0; opacity: .32; transition: opacity .6s var(--ease); border-bottom: 1px solid var(--line-inv); }
+  .an-list li b { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; }
+  .an-list li p { font-size: .84rem; color: rgba(248,246,241,.65); max-height: 0; overflow: hidden; transition: max-height .7s var(--ease), margin .7s; }
+  .an-list li:global(.is-active) { opacity: 1; }
+  .an-list li:global(.is-active) p { max-height: 4rem; margin-top: .2rem; }
+  .an-stage { position: relative; height: 100%; min-height: 300px; }
+  .an-stage :global(canvas) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  .an-hint { position: absolute; right: 0; bottom: 0; font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(248,246,241,.45); }
+  .an-progress { position: absolute; right: var(--pad); top: 20%; bottom: 20%; width: 1px; background: var(--line-inv); display: none; }
+  .an-progress i { position: absolute; inset: 0; background: var(--gold); transform: scaleY(0); transform-origin: top; }
+  @media (min-width: 900px) { .an-progress { display: block; } }
+  @media (max-width: 899px) {
+    .an-title { margin: .8rem 0 1rem; }
+    .an-list { min-height: 5.6rem; align-content: start; }
+    .an-list li { display: none; border: 0; }
+    .an-list li:global(.is-active) { display: grid; }
+    .an-list li:first-child:not(:global(.is-active)) { display: grid; }
+    .an-list:has(li:global(.is-active)) li:first-child:not(:global(.is-active)) { display: none; }
+  }
+
+  /* WORK */
+  .work { position: relative; background: var(--paper); overflow: hidden; padding-block: var(--section); }
+  .work-track { display: flex; gap: clamp(1.5rem, 3vw, 3rem); padding-inline: var(--pad); flex-direction: column; }
+  @media (min-width: 900px) { .work { height: 100svh; padding-block: 0; display: flex; align-items: center; } .work-track { flex-direction: row; align-items: center; width: max-content; } }
+  .work-intro { flex: none; width: min(100%, 30rem); display: grid; gap: 1.4rem; align-content: center; }
+  .work-intro h2 { max-width: 11ch; }
+  .work-card { flex: none; width: 100%; display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .work-card { width: min(40vw, 560px); } .work-card:nth-child(odd) { margin-top: 10vh; } .work-card:nth-child(even) { margin-top: -10vh; } }
+  .work-card .media { aspect-ratio: 4/5; }
+  .work-card .media :global(img) { transition: transform 1.4s var(--ease); }
+  .work-card:hover .media :global(img) { transform: scale(1.06); }
+  .work-card h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); }
+  .wc-meta { display: flex; gap: 1rem; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .work-end { flex: none; width: min(100%, 26rem); display: grid; gap: 1.6rem; align-content: center; padding-right: var(--pad); }
+  .work-end p { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.8rem); line-height: 1.1; }
+  .work-progress { display: none; position: absolute; left: var(--pad); right: var(--pad); bottom: 2.4rem; height: 1px; background: var(--line); }
+  .work-progress i { position: absolute; inset: 0; background: var(--navy); transform-origin: left; transform: scaleX(0); }
+  @media (min-width: 900px) { .work-progress { display: block; } }
+
+  /* PROCESS */
+  .steps { position: relative; display: grid; gap: 0; }
+  @media (min-width: 900px) { .steps { grid-template-columns: 1fr 1fr; column-gap: 8rem; } .step:nth-child(odd of .step) { } }
+  .steps-line { display: none; }
+  @media (min-width: 900px) { .steps-line { display: block; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); } .steps-line i { position: absolute; inset: 0; background: var(--gold); transform-origin: top; } }
+  .step { padding: 2.2rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 3.4rem 1fr; column-gap: 1rem; }
+  .step .num { font-size: 1.5rem; grid-row: span 2; }
+  .step h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); margin-bottom: .6rem; }
+  .step p { color: var(--muted); max-width: 30rem; }
+  @media (min-width: 900px) { .step:nth-of-type(even) { transform: translateY(5rem); } }
+
+  /* WHY */
+  .why-grid { display: grid; gap: 4rem; }
+  @media (min-width: 900px) { .why-grid { grid-template-columns: 1fr 1.1fr; gap: 7rem; align-items: center; } }
+  .why-media { position: relative; }
+  .why-badge { position: absolute; right: -1rem; bottom: -2rem; width: 9.5rem; height: 9.5rem; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-content: center; text-align: center; line-height: 1; }
+  .why-badge b { font-size: 3.4rem; font-weight: 500; }
+  .why-badge span { font-family: var(--sans); font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; margin-top: .5rem; font-weight: 700; line-height: 1.4; }
+  .why h2 { margin: 1.4rem 0 2.6rem; }
+  .why h2 em { color: var(--gold-soft); }
+  .why-list { padding: 0; display: grid; }
+  .why-list li { list-style: none; display: grid; grid-template-columns: 3rem 1fr; padding: 1.4rem 0; border-top: 1px solid var(--line-inv); }
+  .why-list b { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+  .why-list p { color: rgba(248,246,241,.66); margin-top: .3rem; font-size: .96rem; }
+
+  /* AREAS */
+  .area-cloud { padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 2.4rem; }
+  .area-cloud li { list-style: none; }
+  .area-cloud a { font-family: var(--serif); font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.8rem); line-height: 1.25; color: var(--navy); transition: color .4s, opacity .4s; position: relative; }
+  .area-cloud a sup { font-family: var(--sans); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); margin-left: .4rem; vertical-align: super; }
+  .area-cloud:hover a { opacity: .35; }
+  .area-cloud a:hover { opacity: 1; color: var(--gold-deep); font-style: italic; }
+
+  /* FAQ */
+  .faq-grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1.5fr; gap: 6rem; } }
+  .faq-grid h2 { margin-top: 1.4rem; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; gap: 4rem; }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1.1fr; gap: 7rem; } }
+  .contact-home h2 { margin-top: 1.4rem; }
+  .contact-home h2 em { color: var(--gold-soft); }
+  .c-direct { padding: 0; margin-top: 2.6rem; display: grid; gap: .9rem; }
+  .c-direct li { list-style: none; display: flex; gap: 1rem; align-items: center; color: rgba(248,246,241,.8); }
+  .c-direct :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--gold); flex: none; }
+  .c-direct a:hover { color: var(--gold); }
+</style>

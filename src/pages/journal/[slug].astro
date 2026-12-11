@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Icon from "../../components/Icon.astro";
+import { POSTS, type Post } from "../../data/journal";
+import { SITE, u, waLink } from "../../data/site";
+export function getStaticPaths() { return POSTS.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Post };
+const crumbs = [{ name: "Journal", href: "/journal/" }, { name: p.title, href: `/journal/${p.slug}/` }];
+const fmt = new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const schema = [{ "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, author: { "@type": "Organization", name: SITE.name }, publisher: { "@type": "Organization", name: SITE.name }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString() }];
+const others = POSTS.filter((x) => x.slug !== p.slug);
+---
+<Base image={`/og/og-${p.image}.jpg`} title={p.seoTitle} description={p.description} type="article" published={p.date} crumbs={crumbs} schema={schema}>
+  <PageHero label={`Journal · ${fmt} · ${p.read} read`} title={p.title} lead={p.excerpt} image={p.image} crumbs={crumbs} size="compact" />
+  <article class="section">
+    <div class="wrap">
+      <div class="prose art">
+        {p.body.map((b) => (
+          <Fragment>
+            {b.h && <h2 data-reveal>{b.h}</h2>}
+            {b.p && <p data-reveal>{b.p}</p>}
+            {b.list && <ul data-reveal>{b.list.map((li) => <li>{li}</li>)}</ul>}
+          </Fragment>
+        ))}
+        <div class="art-cta" data-reveal>
+          <p class="serif">Planning a ceiling? Send us photos of the room — we'll reply with first thoughts.</p>
+          <a class="btn gold" href={waLink(`Hello TABASSAM, I read "${p.title}" and would like advice on my space.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <section class="section on-stone">
+    <div class="wrap">
+      <p class="label" data-reveal>Keep reading</p>
+      <div class="more mt-2">{others.map((o) => <a href={u(`/journal/${o.slug}/`)} data-reveal><h3>{o.title}</h3><span class="link-u">Read <Icon name="arrow" /></span></a>)}</div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .art { margin-inline: auto; }
+  .art-cta { margin-top: 3rem; padding: 2.4rem; background: var(--paper-2); display: grid; gap: 1.4rem; justify-items: start; }
+  .art-cta p { font-size: 1.7rem; line-height: 1.25; color: var(--navy); }
+  .more { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .more a { display: grid; gap: 1rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+  .more h3 { font-size: 1.8rem; }
+  .more a:hover h3 { color: var(--gold-deep); }
+</style>

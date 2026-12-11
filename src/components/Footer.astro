@@ -1,0 +1,56 @@
+---
+import Monogram from "./Monogram.astro";
+import Icon from "./Icon.astro";
+import { SITE, u, waLink } from "../data/site";
+import { SERVICES } from "../data/services";
+import { AREAS } from "../data/content";
+const socials = Object.entries(SITE.social).filter(([, v]) => v) as [string, string][];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="stack">
+        <a href={u("/")} class="brand" style="color:var(--paper)" aria-label="TABASSAM home">
+          <Monogram class="mono" />
+          <span class="wm"><b>TABASSAM</b><small>DECORATION LLC</small></span>
+        </a>
+        <p style="color:rgba(248,246,241,.65);max-width:22rem;font-size:.95rem">Luxury villa interiors, sculpted gypsum ceilings and concealed lighting for Dubai and the UAE. {SITE.tagline}.</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a class="btn gold" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+          <a class="btn ghost light" href={u("/contact/")}>Enquire</a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>{SERVICES.slice(0, 7).map((s) => <li><a href={u(`/services/${s.slug}/`)}>{s.title}</a></li>)}<li><a href={u("/services/")} class="t-gold">All services →</a></li></ul>
+      </div>
+      <div>
+        <h4>Areas</h4>
+        <ul>{AREAS.slice(0, 7).map((a) => <li><a href={u(`/areas/${a.slug}/`)}>{a.name}</a></li>)}<li><a href={u("/areas/")} class="t-gold">All areas →</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          {SITE.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>{SITE.address.street ? `${SITE.address.street}, ` : ""}{SITE.address.locality}, UAE</li>
+          {SITE.hours && <li>{SITE.hours}</li>}
+        </ul>
+        {socials.length > 0 && (
+          <div style="display:flex;gap:1rem;margin-top:1.4rem">
+            {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k}><Icon name={k as any} class="soc" /></a>)}
+          </div>
+        )}
+      </div>
+    </div>
+    <div class="ft-big" aria-hidden="true">TABASSAM</div>
+    <div class="ft-bottom">
+      <span>© {year} {SITE.name}. All rights reserved.</span>
+      <span><a href={u("/projects/")}>Projects</a> · <a href={u("/faq/")}>FAQ</a> · <a href={u("/journal/")}>Journal</a> · <a href={u("/privacy/")}>Privacy</a></span>
+    </div>
+  </div>
+</footer>
+<style>
+  .soc { width: 1.3rem; height: 1.3rem; }
+</style>

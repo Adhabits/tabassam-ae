@@ -1,0 +1,109 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Img from "../../components/Img.astro";
+import Icon from "../../components/Icon.astro";
+import FaqList from "../../components/FaqList.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import { AREAS, PROCESS, type Area } from "../../data/content";
+import { SERVICES } from "../../data/services";
+import { SITE, u, waLink, yearsOfCraft, type ImgKey } from "../../data/site";
+
+export function getStaticPaths() {
+  const imgs: ImgKey[] = ["villa", "hero", "salon", "ceiling", "commercial", "detail"];
+  return AREAS.map((a, i) => ({ params: { slug: a.slug }, props: { a, img: imgs[i % imgs.length] } }));
+}
+const { a, img } = Astro.props as { a: Area; img: ImgKey };
+const crumbs = [{ name: "Areas", href: "/areas/" }, { name: a.name, href: `/areas/${a.slug}/` }];
+const keyServices = ["gypsum-ceiling-dubai", "lighting-integration", "custom-ceiling-design", "luxury-villa-decoration-dubai", "renovation-finishing", "interior-fit-out-dubai"].map((s) => SERVICES.find((x) => x.slug === s)!);
+const faqs = [
+  { q: `Do you work in ${a.name}?`, a: `Yes. We visit villas, residences and commercial spaces in ${a.name}, measure on site and prepare a written proposal.` },
+  { q: `How quickly can you visit in ${a.name}?`, a: `Send your location and a few photos on WhatsApp and we will confirm the earliest available visit.` },
+  { q: "Can you work with my community's approval process?", a: "Yes. We provide the information our scope requires for community or building management approvals." },
+];
+const title = a.emirate === "Dubai" && a.slug !== "dubai" ? `Gypsum Ceilings & Villa Interiors in ${a.name}, Dubai` : `Gypsum Ceilings & Interior Decoration in ${a.name}`;
+const schema = [
+  { "@context": "https://schema.org", "@type": "Service", name: title, serviceType: "Interior decoration and gypsum ceilings", areaServed: { "@type": "Place", name: `${a.name}, ${a.emirate}, UAE` }, provider: { "@type": "HomeAndConstructionBusiness", name: SITE.name, telephone: SITE.phones[0].tel } },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+];
+const others = AREAS.filter((x) => x.slug !== a.slug).slice(0, 8);
+---
+<Base image={`/og/og-${img}.jpg`} title={title} description={`Gypsum ceilings, concealed lighting and villa interiors in ${a.name}, ${a.emirate}. Site visits, clear quotations and UAE craftsmanship since 2006.`} crumbs={crumbs} schema={schema}>
+  <PageHero label={`${a.emirate} · Area`} title={`Ceilings &amp; interiors in <em>${a.name}.</em>`} lead={a.intro} image={img} crumbs={crumbs} size="compact">
+    <div style="margin-top:2rem" data-reveal>
+      <a class="btn gold" href={waLink(`Hello TABASSAM, I live in ${a.name} and would like a site visit.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Book a visit in {a.name}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap ad-grid">
+      <div class="prose">
+        <p class="label" data-reveal>Homes in {a.name}</p>
+        <p class="serif ad-lead" data-reveal>{a.homes}</p>
+        <p data-reveal>Every project begins with a site visit. We measure, check ceiling heights and services, and listen to how you use each room — then return with a clear ceiling and lighting concept, a written scope and a transparent quotation. With {yearsOfCraft()} years of UAE experience, we know how to plan around community rules, AC services and family life.</p>
+      </div>
+      <div>
+        <p class="label" data-reveal>Most requested here</p>
+        <ul class="ticks mt-1" data-reveal>{a.focus.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-stone">
+    <div class="wrap">
+      <p class="label" data-reveal>Services in {a.name}</p>
+      <div class="ad-svcs mt-3">
+        {keyServices.map((s) => (
+          <a href={u(`/services/${s.slug}/`)} class="ad-svc" data-reveal>
+            <div class="media ratio-32"><Img k={s.image} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+            <h3>{s.title}</h3><p>{s.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-reveal>How it works</p>
+      <ol class="ad-steps mt-3">{PROCESS.map((p) => <li data-reveal><span class="num">{p.n}</span><b>{p.t}</b><p>{p.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section on-stone">
+    <div class="wrap ad-grid">
+      <div><p class="label" data-reveal>{a.name} — FAQ</p></div>
+      <FaqList faqs={faqs} />
+    </div>
+  </section>
+
+  <section class="section on-dark">
+    <div class="wrap ad-grid">
+      <div><p class="label" data-reveal>Book a visit</p><h2 data-split>Start your {a.name} project.</h2></div>
+      <div data-reveal><ContactForm dark /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-reveal>Also serving</p>
+      <ul class="chips mt-2" data-reveal>{others.map((o) => <li><a href={u(`/areas/${o.slug}/`)}>{o.name}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .ad-grid { display: grid; gap: 3.5rem; }
+  @media (min-width: 900px) { .ad-grid { grid-template-columns: 1.4fr 1fr; gap: 6rem; } }
+  .ad-lead { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem) !important; line-height: 1.28 !important; color: var(--navy) !important; }
+  .ad-svcs { display: grid; gap: 2.4rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .ad-svc { display: grid; gap: .7rem; }
+  .ad-svc h3 { font-size: 1.7rem; margin-top: .4rem; }
+  .ad-svc p { color: var(--muted); font-size: .95rem; }
+  .ad-svc:hover h3 { color: var(--gold-deep); }
+  .ad-steps { padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 2rem; }
+  .ad-steps li { list-style: none; padding: 1.8rem 0; border-top: 1px solid var(--line); display: grid; gap: .5rem; }
+  .ad-steps b { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
+  .ad-steps p { color: var(--muted); font-size: .95rem; }
+  .chips a:hover { color: var(--gold-deep); }
+  h2 { margin-top: 1.2rem; }
+</style>

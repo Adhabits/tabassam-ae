@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { AREAS } from "../../data/content";
+import { u } from "../../data/site";
+const crumbs = [{ name: "Areas", href: "/areas/" }];
+const groups = [...new Set(AREAS.map((a) => a.emirate))];
+---
+<Base title="Areas We Serve — Dubai Villa Communities & the UAE" description="TABASSAM works on villa ceilings, lighting and interiors across Dubai Hills, Arabian Ranches, DAMAC Hills, Palm Jumeirah, Emirates Hills, Abu Dhabi, Sharjah and Ras Al Khaimah." crumbs={crumbs}>
+  <PageHero label="Areas" title="Wherever you live, <em>we come to you.</em>" lead="Based in Ras Al Khaimah since 2006, working across Dubai's villa communities and the wider UAE." image="villa" crumbs={crumbs} size="compact" />
+  <section class="section">
+    <div class="wrap">
+      {groups.map((g) => (
+        <div class="ar-group">
+          <p class="label" data-reveal>{g}</p>
+          <div class="ar-list">
+            {AREAS.filter((a) => a.emirate === g).map((a, i) => (
+              <a class="ar" href={u(`/areas/${a.slug}/`)} data-reveal style={`--d:${i * 0.04}s`}>
+                <h2>{a.name}</h2>
+                <p>{a.intro}</p>
+                <span class="ar-arrow"><Icon name="arrow-up" /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .ar-group + .ar-group { margin-top: clamp(4rem, 8vw, 6rem); }
+  .ar-list { margin-top: 1.6rem; border-top: 1px solid var(--line); }
+  .ar { display: grid; grid-template-columns: 1fr auto; gap: .6rem 2rem; padding: 2rem 0; border-bottom: 1px solid var(--line); align-items: center; }
+  @media (min-width: 900px) { .ar { grid-template-columns: 1fr 1.2fr auto; } }
+  .ar h2 { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 3rem); transition: color .4s, transform .7s var(--ease); }
+  .ar p { color: var(--muted); font-size: .95rem; grid-column: 1 / -1; }
+  @media (min-width: 900px) { .ar p { grid-column: auto; } }
+  .ar-arrow { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .5s, color .5s, transform .6s var(--ease); grid-row: 1; grid-column: 2; }
+  @media (min-width: 900px) { .ar-arrow { grid-column: 3; } }
+  .ar-arrow :global(svg) { width: 1rem; }
+  .ar:hover h2 { color: var(--gold-deep); transform: translateX(.8rem); }
+  .ar:hover .ar-arrow { background: var(--navy); color: var(--paper); transform: rotate(45deg); }
+</style>

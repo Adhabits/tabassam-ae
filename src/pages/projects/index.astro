@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Img from "../../components/Img.astro";
+import Icon from "../../components/Icon.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PROJECTS } from "../../data/content";
+import { u, waLink } from "../../data/site";
+const crumbs = [{ name: "Projects", href: "/projects/" }];
+---
+<Base title="Projects & Design Studies — Gypsum Ceilings and Villa Interiors" description="Explore TABASSAM's design language: layered gypsum ceilings, sculpted entrances, hospitality interiors and precise material junctions for UAE villas." crumbs={crumbs}>
+  <PageHero label="Projects" title="The work, <em>in detail.</em>" lead="Design studies that show how we think about ceilings, light and junctions. Completed client projects are added as they are photographed and approved by their owners." image="salon" crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap">
+      <div class="pj-grid">
+        {PROJECTS.map((p, i) => (
+          <a class:list={["pj", { wide: i % 3 === 0 }]} href={u(`/projects/${p.slug}/`)} data-cursor="view">
+            <div class="media img-reveal"><Img k={p.image} sizes="(min-width: 900px) 60vw, 100vw" /></div>
+            <div class="pj-meta" data-reveal><span class="num">{String(i + 1).padStart(2, "0")}</span><span>{p.category}</span><span>{p.kind}</span></div>
+            <h2 data-reveal>{p.title}</h2>
+            <p data-reveal>{p.summary}</p>
+          </a>
+        ))}
+      </div>
+      <div class="pj-note" data-reveal>
+        <p class="serif">Are you a TABASSAM client? We would love to photograph your finished space.</p>
+        <a class="link-u" href={waLink("Hello TABASSAM, I'm happy for you to photograph my finished project.")} target="_blank" rel="noopener">Let us know <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .pj-grid { display: grid; gap: clamp(4rem, 8vw, 7rem) 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .pj-grid { grid-template-columns: 1fr 1fr; } .pj.wide { grid-column: 1 / -1; } .pj.wide .media { aspect-ratio: 16/8; } .pj:not(.wide):nth-child(3n) { margin-top: 8rem; } }
+  .pj { display: grid; gap: 1rem; }
+  .pj .media { aspect-ratio: 4/5; }
+  .pj .media :global(img) { transition: transform 1.6s var(--ease); }
+  .pj:hover .media :global(img) { transform: scale(1.04); }
+  .pj-meta { display: flex; gap: 1.4rem; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .6rem; }
+  .pj h2 { font-size: clamp(2rem, 1.5rem + 1.8vw, 3.4rem); }
+  .pj p { color: var(--muted); max-width: 36rem; }
+  .pj-note { margin-top: clamp(5rem, 10vw, 8rem); padding-top: 3rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  .pj-note p { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem); max-width: 30ch; }
+</style>

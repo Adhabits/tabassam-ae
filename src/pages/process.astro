@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Img from "../components/Img.astro";
+import { PROCESS } from "../data/content";
+import type { ImgKey } from "../data/site";
+const crumbs = [{ name: "Process", href: "/process/" }];
+const imgs: ImgKey[] = ["villa", "detail", "salon", "commercial", "ceiling", "hero"];
+const schema = [{ "@context": "https://schema.org", "@type": "HowTo", name: "How a TABASSAM ceiling or interior project works", step: PROCESS.map((p, i) => ({ "@type": "HowToStep", position: i + 1, name: p.t, text: p.d })) }];
+---
+<Base title="Our Process — From First Message to Lights On" description="How a TABASSAM project works: conversation, site visit, concept and quotation, preparation, craft and a final lights-on inspection." crumbs={crumbs} schema={schema}>
+  <PageHero label="Process" title="A calm journey from <em>vision to reality.</em>" lead="Six clear stages. One responsible team. No surprises." image="salon" crumbs={crumbs} size="compact" />
+  <section class="section">
+    <div class="wrap">
+      {PROCESS.map((p, i) => (
+        <article class:list={["pr", { flip: i % 2 }]}>
+          <div class="media img-reveal ratio-32" data-parallax><Img k={imgs[i]} sizes="(min-width: 900px) 50vw, 100vw" /></div>
+          <div class="pr-copy">
+            <span class="num pr-n" data-reveal>{p.n}</span>
+            <h2 data-split>{p.t}</h2>
+            <p class="lead" data-reveal>{p.d}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .pr { display: grid; gap: 2rem; align-items: center; }
+  .pr + .pr { margin-top: clamp(5rem, 10vw, 9rem); }
+  @media (min-width: 900px) { .pr { grid-template-columns: 1.3fr 1fr; gap: 6rem; } .pr.flip .media { order: 2; } }
+  .pr-n { font-size: clamp(3rem, 2rem + 3vw, 5.5rem); line-height: 1; display: block; }
+  .pr h2 { margin: 1rem 0 1.4rem; }
+</style>

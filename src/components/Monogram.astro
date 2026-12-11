@@ -1,0 +1,12 @@
+---
+// Inline TD monogram. Letters follow `color` (currentColor), the arch + star stay gold.
+import raw from "../assets/monogram.svg?raw";
+interface Props { class?: string; title?: string; draw?: boolean }
+const { class: cls = "mono", title = "TABASSAM", draw = false } = Astro.props;
+const inner = raw
+  .replace(/<svg[^>]*>/, "")
+  .replace("</svg>", "")
+  .replaceAll('fill="#071B3A"', 'fill="currentColor" class="m-letter"')
+  .replaceAll('fill="#C8A75A"', 'fill="#C8A75A" class="m-accent"');
+---
+<svg class={cls} viewBox="0 0 512 512" role="img" aria-label={title} data-draw={draw ? "" : undefined} xmlns="http://www.w3.org/2000/svg" set:html={inner} />

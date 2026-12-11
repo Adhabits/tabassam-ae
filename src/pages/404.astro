@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { u } from "../data/site";
+---
+<Base title="Page not found" noindex>
+  <section class="nf on-deep" data-hero>
+    <div class="wrap">
+      <p class="label">404</p>
+      <h1 data-split>This room hasn't been <em>built yet.</em></h1>
+      <div class="nf-cta" data-reveal><a class="btn gold" href={u("/")}>Back home <Icon name="arrow" /></a><a class="btn ghost light" href={u("/services/")}>Our services</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: flex; align-items: center; }
+  .nf h1 { font-size: var(--fs-display); margin: 1.4rem 0 2.4rem; max-width: 14ch; }
+  .nf h1 em { color: var(--gold-soft); }
+  .nf-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+</style>

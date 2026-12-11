@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Img from "../components/Img.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE, yearsOfCraft } from "../data/site";
+const crumbs = [{ name: "About", href: "/about/" }];
+const years = yearsOfCraft();
+const values = [
+  ["Precision", "A ceiling looks expensive when its lines are straight, its curves are even and its shadows are exact."],
+  ["Patience", "Joints taped and coated properly. Framework checked before boarding. The steps that take time are the ones that last."],
+  ["Respect", "For your home, your time and your vision. Clean sites, clear programmes and honest conversations."],
+  ["Timelessness", "Balanced proportions and quiet details that stay elegant long after trends move on."],
+];
+const schema = [{ "@context": "https://schema.org", "@type": "AboutPage", name: "About TABASSAM Decoration LLC", about: { "@type": "Organization", name: SITE.name, foundingDate: "2006" } }];
+---
+<Base title="About TABASSAM Decoration — UAE Interior Craft Since 2006" description={`TABASSAM Decoration LLC has created refined ceilings and interiors from Ras Al Khaimah since 2006 — ${years} years of precision craft for UAE villas and commercial spaces.`} crumbs={crumbs} schema={schema}>
+  <PageHero label="About" title="A tradition of <em>detail.</em>" lead={`For ${years} years, TABASSAM has shaped ceilings, walls and light for homes and businesses across the UAE.`} image="detail" crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap ab-grid">
+      <p class="serif ab-big" data-scrub-words>We started in Ras Al Khaimah in 2006 with a simple belief: luxury is not more ornament. It is the precision of every line, the calm of every surface, and the warmth of light that seems to come from nowhere.</p>
+      <div class="prose">
+        <p data-reveal>Today TABASSAM Decoration LLC works across Dubai and the wider UAE — on villas, residences, hospitality and commercial interiors. Our craftsmen specialise in gypsum ceilings, partitions, decorative wall panels and the lighting details that bring them to life.</p>
+        <p data-reveal>We work directly with homeowners, and alongside architects, interior designers and consultants. Whatever the scale, the standard is the same: planned carefully, built patiently, finished precisely.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section on-dark">
+    <div class="wrap">
+      <div class="sec-head split"><div><p class="label" data-reveal>Values</p><h2 data-split>What we <em>refuse to rush.</em></h2></div></div>
+      <div class="vals">
+        {values.map(([t, d], i) => <div class="val" data-reveal style={`--d:${i * 0.08}s`}><span class="num">{String(i + 1).padStart(2, "0")}</span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap ab-media">
+      <div class="media img-reveal ratio-34" data-parallax><Img k="ceiling" sizes="(min-width: 900px) 40vw, 100vw" /></div>
+      <div class="stack">
+        <p class="label" data-reveal>Mission</p>
+        <h2 data-split>Transform ordinary spaces into <em>timeless</em> environments.</h2>
+        <p class="lead" data-reveal>Through exceptional craftsmanship, premium materials and considered interior solutions — and to become one of the UAE's most respected names in luxury interior decoration.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .ab-grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .ab-grid { grid-template-columns: 1.4fr 1fr; gap: 6rem; align-items: end; } }
+  .ab-big { font-size: clamp(1.8rem, 1.2rem + 2vw, 3.2rem); line-height: 1.18; color: var(--navy); }
+  .vals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); border-top: 1px solid var(--line-inv); }
+  .val { padding: 2.4rem 2rem 2.4rem 0; border-bottom: 1px solid var(--line-inv); display: grid; gap: .8rem; }
+  .val h3 { font-size: 2rem; }
+  .val p { color: rgba(248,246,241,.66); }
+  .ab-media { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .ab-media { grid-template-columns: 1fr 1.2fr; gap: 7rem; } }
+</style>

@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../data/site";
+const crumbs = [{ name: "Privacy", href: "/privacy/" }];
+---
+<Base title="Privacy Policy" description="How TABASSAM Decoration LLC handles information shared through this website." crumbs={crumbs}>
+  <PageHero label="Privacy" title="Privacy policy" crumbs={crumbs} size="plain" />
+  <section class="section" style="padding-top:2rem">
+    <div class="wrap prose">
+      <p>This website does not store the details you type into the enquiry form. When you press “Send on WhatsApp”, your message opens in WhatsApp on your own device and is sent only if you choose to send it.</p>
+      <h2>Information you send us</h2>
+      <p>When you contact us by WhatsApp, phone or email, we use your details only to respond to your enquiry, arrange site visits and provide quotations. We do not sell or share your information with third parties for marketing.</p>
+      <h2>Analytics</h2>
+      <p>We may use privacy-respecting analytics to understand how visitors use the site, for example which pages are visited. This information is aggregated and not used to identify you.</p>
+      <h2>Contact</h2>
+      <p>For any privacy question, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>

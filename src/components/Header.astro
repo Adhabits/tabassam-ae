@@ -1,0 +1,33 @@
+---
+import Monogram from "./Monogram.astro";
+import Icon from "./Icon.astro";
+import { NAV, SITE, u, waLink } from "../data/site";
+interface Props { tone?: "dark" | "light" }
+const { tone = "dark" } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string) => path.startsWith(u(href));
+---
+<header class:list={["site-header", { "is-light": tone === "light" }]} data-tone={tone}>
+  <div class="wrap">
+    <a href={u("/")} class="brand" aria-label="TABASSAM Decoration LLC — home">
+      <Monogram class="mono" />
+      <span class="wm"><b>TABASSAM</b><small>DECORATION LLC</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {NAV.map((n) => <a href={u(n.href)} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>)}
+    </nav>
+    <a class="btn header-cta" href={u("/contact/")}>Book a site visit <Icon name="arrow" /></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    {[...NAV, { label: "Contact", href: "/contact/" }].map((n, i) => (
+      <a href={u(n.href)}><small>0{i + 1}</small>{n.label}</a>
+    ))}
+  </nav>
+  <div class="mm-foot">
+    <a class="btn gold block" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+    <a href={`tel:${SITE.phones[0].tel}`}>{SITE.phones[0].display}</a>
+  </div>
+</div>
