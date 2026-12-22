@@ -12,20 +12,20 @@ const schema = [{
   hasPart: SERVICES.map((s) => ({ "@type": "Service", name: s.title, serviceType: s.title, areaServed: "Dubai, UAE", provider: { "@type": "HomeAndConstructionBusiness", name: "TABASSAM Decoration LLC" } })),
 }];
 ---
-<Base title="Interior Services in Dubai — Ceilings, Lighting, Fit-Out" description="Gypsum and false ceilings, cove lighting, wall panels, partitions, villa decoration and interior fit-out across Dubai and the UAE by TABASSAM Decoration LLC." crumbs={crumbs} schema={schema}>
-  <PageHero label="Services" title="Twelve crafts, <em>one finish.</em>" lead="From the framework you never see to the light you feel every evening — every service is delivered by the same team, to the same standard." image="ceiling" crumbs={crumbs} />
+<Base title="Interior Services in Dubai: Ceilings, Lighting, Fit-Out" description="Gypsum and false ceilings, cove lighting, wall panels, partitions, villa decoration and interior fit-out across Dubai and the UAE by TABASSAM Decoration LLC." crumbs={crumbs} schema={schema}>
+  <PageHero title="Everything between the concrete and the sofa" lead="Ceilings, walls, lighting and complete interiors, built by one team across Dubai and the UAE." image="hall" crumbs={crumbs} />
 
   {SERVICE_GROUPS.map((g, gi) => (
     <section class:list={["section", { "on-stone": gi % 2 === 1 }]}>
       <div class="wrap">
         <div class="sec-head split">
-          <div><p class="label" data-reveal>{String(gi + 1).padStart(2, "0")} — {g}</p></div>
+          <div><h2 data-reveal>{g}</h2></div>
         </div>
         <div class="svc-grid">
           {SERVICES.filter((s) => s.group === g).map((s, i) => (
-            <a class="svc-card" href={u(`/services/${s.slug}/`)} data-reveal style={`--d:${i * 0.07}s`} data-cursor="view" data-cursor-text="OPEN">
-              <div class="media ratio-45"><Img k={s.image} sizes="(min-width: 900px) 30vw, 100vw" /></div>
-              <h2>{s.title}</h2>
+            <a class="svc-card" href={u(`/services/${s.slug}/`)} data-reveal style={`--d:${i * 0.07}s`}>
+              <div class="media ratio-32"><Img k={s.image} sizes="(min-width: 900px) 30vw, 100vw" /></div>
+              <h3>{s.title}</h3>
               <p>{s.short}</p>
               <span class="link-u">Explore <Icon name="arrow" /></span>
             </a>
@@ -41,7 +41,7 @@ const schema = [{
   .svc-card { display: grid; gap: 1rem; align-content: start; }
   .svc-card .media :global(img) { transition: transform 1.4s var(--ease); }
   .svc-card:hover .media :global(img) { transform: scale(1.05); }
-  .svc-card h2 { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.3rem); margin-top: .6rem; }
+  .svc-card h3 { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.3rem); margin-top: .6rem; }
   .svc-card p { color: var(--muted); }
   .svc-card .link-u { justify-self: start; margin-top: .4rem; }
 </style>

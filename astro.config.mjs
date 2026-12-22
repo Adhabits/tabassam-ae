@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 // SITE_URL  → full public URL, e.g. https://www.tabassamdecoration.ae  (used for canonical + sitemap)
 // BASE_PATH → sub-folder when hosted at username.github.io/<repo>/ ; "/" on a custom domain.
 // Both are set automatically by .github/workflows/deploy.yml
-const site = process.env.SITE_URL || "https://www.tabassamdecoration.ae";
+const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || "https://www.tabassamdecoration.ae";
 const base = process.env.BASE_PATH || "/";
 
 export default defineConfig({

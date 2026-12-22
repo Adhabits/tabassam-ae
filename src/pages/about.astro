@@ -14,32 +14,31 @@ const values = [
 ];
 const schema = [{ "@context": "https://schema.org", "@type": "AboutPage", name: "About TABASSAM Decoration LLC", about: { "@type": "Organization", name: SITE.name, foundingDate: "2006" } }];
 ---
-<Base title="About TABASSAM Decoration — UAE Interior Craft Since 2006" description={`TABASSAM Decoration LLC has created refined ceilings and interiors from Ras Al Khaimah since 2006 — ${years} years of precision craft for UAE villas and commercial spaces.`} crumbs={crumbs} schema={schema}>
-  <PageHero label="About" title="A tradition of <em>detail.</em>" lead={`For ${years} years, TABASSAM has shaped ceilings, walls and light for homes and businesses across the UAE.`} image="detail" crumbs={crumbs} />
+<Base title="About TABASSAM Decoration: UAE Interior Craft Since 2006" description={`TABASSAM Decoration LLC has created refined ceilings and interiors from Ras Al Khaimah since 2006, ${years} years of precision craft for UAE villas and commercial spaces.`} crumbs={crumbs} schema={schema}>
+  <PageHero title={`${years} years of ceilings, walls and light`} lead={`For ${years} years, TABASSAM has shaped ceilings, walls and light for homes and businesses across the UAE.`} image="detail" crumbs={crumbs} />
   <section class="section">
     <div class="wrap ab-grid">
-      <p class="serif ab-big" data-scrub-words>We started in Ras Al Khaimah in 2006 with a simple belief: luxury is not more ornament. It is the precision of every line, the calm of every surface, and the warmth of light that seems to come from nowhere.</p>
+      <p class="serif ab-big" data-reveal>We started in Ras Al Khaimah in 2006 with a simple belief: luxury is not more ornament. It is the precision of every line, the calm of every surface, and the warmth of light that seems to come from nowhere.</p>
       <div class="prose">
-        <p data-reveal>Today TABASSAM Decoration LLC works across Dubai and the wider UAE — on villas, residences, hospitality and commercial interiors. Our craftsmen specialise in gypsum ceilings, partitions, decorative wall panels and the lighting details that bring them to life.</p>
+        <p data-reveal>Today TABASSAM Decoration LLC works across Dubai and the wider UAE, on villas, residences, hospitality and commercial interiors. Our craftsmen specialise in gypsum ceilings, partitions, decorative wall panels and the lighting details that bring them to life.</p>
         <p data-reveal>We work directly with homeowners, and alongside architects, interior designers and consultants. Whatever the scale, the standard is the same: planned carefully, built patiently, finished precisely.</p>
       </div>
     </div>
   </section>
   <section class="section on-dark">
     <div class="wrap">
-      <div class="sec-head split"><div><p class="label" data-reveal>Values</p><h2 data-split>What we <em>refuse to rush.</em></h2></div></div>
+      <div class="sec-head split"><div><h2 data-split>What we refuse to rush</h2></div></div>
       <div class="vals">
-        {values.map(([t, d], i) => <div class="val" data-reveal style={`--d:${i * 0.08}s`}><span class="num">{String(i + 1).padStart(2, "0")}</span><h3>{t}</h3><p>{d}</p></div>)}
+        {values.map(([t, d], i) => <div class="val" data-reveal style={`--d:${i * 0.08}s`}><h3>{t}</h3><p>{d}</p></div>)}
       </div>
     </div>
   </section>
   <section class="section">
     <div class="wrap ab-media">
-      <div class="media img-reveal ratio-34" data-parallax><Img k="ceiling" sizes="(min-width: 900px) 40vw, 100vw" /></div>
+      <div class="media ratio-34" data-parallax><Img k="entrance" sizes="(min-width: 900px) 40vw, 100vw" /></div>
       <div class="stack">
-        <p class="label" data-reveal>Mission</p>
-        <h2 data-split>Transform ordinary spaces into <em>timeless</em> environments.</h2>
-        <p class="lead" data-reveal>Through exceptional craftsmanship, premium materials and considered interior solutions — and to become one of the UAE's most respected names in luxury interior decoration.</p>
+        <h2 data-split>Transform ordinary spaces into timeless environments.</h2>
+        <p class="lead" data-reveal>Through exceptional craftsmanship, premium materials and considered interior solutions, and to become one of the UAE's most respected names in luxury interior decoration.</p>
       </div>
     </div>
   </section>

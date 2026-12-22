@@ -1,0 +1,44 @@
+---
+// Renovation chapter: a bathroom goes from bare board to finished as it passes the screen.
+import Icon from "./Icon.astro";
+import { u, waLink } from "../data/site";
+interface Props { link?: boolean }
+const { link = false } = Astro.props;
+---
+<section class="reel" data-reel data-src={u("/bath/")} data-count="48">
+  <div class="reel-pin">
+    <div class="wrap reel-in">
+      <div class="reel-copy">
+        <h2>One bathroom, from bare board to marble</h2>
+        <p>First the boards, then the stone, the mirror and the light. Keep scrolling and watch it come together.</p>
+        {link
+          ? <a class="link-u" href={u("/services/renovation-finishing/")}>Renovation and finishing <Icon name="arrow" /></a>
+          : <a class="btn gold" href={waLink("Hello TABASSAM, I would like to renovate a bathroom. Here are some photos:")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Send photos of yours</a>}
+      </div>
+      <figure class="reel-view">
+        <img src={u("/bath/last.webp")} alt="Finished bathroom with deep red marble walls, a lit shower niche and wall lights" width="1272" height="716" loading="lazy" />
+        <canvas aria-hidden="true"></canvas>
+        <figcaption>Design study</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<style>
+  .reel { position: relative; height: 230vh; background: #1a0709; color: #fff; }
+  .reel-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+  .reel-in { display: grid; gap: 2rem; }
+  .reel-copy { display: grid; gap: 1.2rem; justify-items: start; }
+  .reel-copy h2 { max-width: 14ch; }
+  .reel-copy p { max-width: 27rem; color: rgba(255,255,255,.8); }
+  .reel-view { position: relative; aspect-ratio: 16/9; border-radius: var(--r); overflow: hidden; background: #2a0d10; }
+  .reel-view img, .reel-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reel-view canvas { opacity: 0; }
+  .reel.is-live canvas { opacity: 1; }
+  .reel-view figcaption { position: absolute; left: 1rem; bottom: .8rem; font-size: .8rem; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+  @media (min-width: 1000px) { .reel-in { grid-template-columns: 1fr 2.3fr; gap: 4rem; align-items: center; } }
+  @media (max-width: 760px) {
+    .reel { height: 200svh; }
+    .reel-view { margin-inline: calc(var(--pad) * -1); border-radius: 0; aspect-ratio: 4/3.4; order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .reel { height: auto; padding-block: 5rem; } .reel-pin { position: static; height: auto; } }
+</style>

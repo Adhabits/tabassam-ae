@@ -1,7 +1,7 @@
 # TABASSAM Decoration — Website 2027
 
 Yeh TABASSAM Decoration LLC ki nayi website hai. Ise scratch se banaya gaya hai: premium, 3D aur motion ke saath, Dubai ke liye SEO-ready.
-Tech stack: **Astro 5** (static site), **Three.js** (real-time 3D), **GSAP + Lenis** (motion / smooth scroll).
+Tech stack: **Astro 5** (static site), **Three.js** (real-time 3D), **Lenis** (smooth scroll).
 
 ---
 
@@ -9,9 +9,10 @@ Tech stack: **Astro 5** (static site), **Three.js** (real-time 3D), **GSAP + Len
 
 | Feature | Detail |
 |---|---|
-| **3D Hero** | Real-time 3D villa living room. Ismein 3-tier gypsum ceiling, cove LED glow, polished marble reflection aur window ke bahar palms hain. Mouse se camera halka sa move hota hai. "Lights" switch dabane par ceiling ki lights ek-ek tier karke on/off hoti hain. |
-| **Anatomy of a Ceiling (3D)** | Scroll karne par ceiling ki layers khulti hain: slab → hangers → channels → grid → board → joints → LED. Aakhir mein cove light on hoti hai. Yeh section client ko dikhata hai ki TABASSAM ka kaam crack kyon nahi hota. |
-| **Motion** | Preloader, line-by-line heading reveal, image reveal, parallax, scroll pe chalne wale words, horizontal project gallery, magnetic buttons, custom cursor, smooth scroll. |
+| **Opening (scroll-build)** | Homepage khaali concrete villa se shuru hota hai. Scroll karne par frame, gypsum, light, walls, panels, partition aur fit-out bante hain. Frames: `public/build/d` (desktop) aur `public/build/m` (phone). |
+| **Bathroom sequence** | Homepage aur Renovation & Finishing page par scroll se bathroom banta hai (`public/bath`). |
+| **3D ceiling** | Gypsum Ceilings page par ceiling ki layers khulti hain. |
+| **Photos** | `study-*` aur `photo-*` AI se bani design studies hain, asli projects nahi. Asli photos milte hi `src/data/site.ts` mein badlein. |
 | **Pages (43)** | Home, 12 Service pages, 13 Area pages (Dubai Hills, Palm Jumeirah, Arabian Ranches…), Projects (4), Process, About, FAQ, Journal (3 SEO articles), Contact, Privacy, 404. |
 | **SEO** | Har page ka unique title/description, canonical, Open Graph images, Schema.org (LocalBusiness, Service, FAQPage, Breadcrumb, Article, HowTo…), sitemap.xml, robots.txt, llms.txt (AI search ke liye). |
 | **Lead capture** | Contact form ka message seedha WhatsApp par jaata hai (+971 50 530 0753), aur floating WhatsApp button bhi hai. Iske liye koi server nahi chahiye. |

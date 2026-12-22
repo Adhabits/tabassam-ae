@@ -8,13 +8,13 @@ import { u } from "../../data/site";
 const crumbs = [{ name: "Areas", href: "/areas/" }];
 const groups = [...new Set(AREAS.map((a) => a.emirate))];
 ---
-<Base title="Areas We Serve — Dubai Villa Communities & the UAE" description="TABASSAM works on villa ceilings, lighting and interiors across Dubai Hills, Arabian Ranches, DAMAC Hills, Palm Jumeirah, Emirates Hills, Abu Dhabi, Sharjah and Ras Al Khaimah." crumbs={crumbs}>
-  <PageHero label="Areas" title="Wherever you live, <em>we come to you.</em>" lead="Based in Ras Al Khaimah since 2006, working across Dubai's villa communities and the wider UAE." image="villa" crumbs={crumbs} size="compact" />
+<Base title="Areas We Serve: Dubai Villa Communities & the UAE" description="TABASSAM works on villa ceilings, lighting and interiors across Dubai Hills, Arabian Ranches, DAMAC Hills, Palm Jumeirah, Emirates Hills, Abu Dhabi, Sharjah and Ras Al Khaimah." crumbs={crumbs}>
+  <PageHero title="We come to your villa" lead="Based in Ras Al Khaimah since 2006, working across Dubai's villa communities and the wider UAE." image="villa" crumbs={crumbs} size="compact" />
   <section class="section">
     <div class="wrap">
       {groups.map((g) => (
         <div class="ar-group">
-          <p class="label" data-reveal>{g}</p>
+          <h2 class="sub" data-reveal>{g}</h2>
           <div class="ar-list">
             {AREAS.filter((a) => a.emirate === g).map((a, i) => (
               <a class="ar" href={u(`/areas/${a.slug}/`)} data-reveal style={`--d:${i * 0.04}s`}>

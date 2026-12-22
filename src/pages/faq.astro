@@ -10,13 +10,13 @@ const svcFaqs = SERVICES.slice(0, 4).flatMap((s) => s.faqs.slice(0, 2));
 const all = [...FAQS, ...svcFaqs];
 const schema = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }];
 ---
-<Base title="FAQ — Gypsum Ceilings, Lighting & Interiors in Dubai" description="Answers about gypsum ceiling cost, timelines, cracks, lighting, site visits and working in occupied villas in Dubai and the UAE." crumbs={crumbs} schema={schema}>
-  <PageHero label="FAQ" title="Clear answers, <em>before work begins.</em>" crumbs={crumbs} />
+<Base title="FAQ: Gypsum Ceilings, Lighting & Interiors in Dubai" description="Answers about gypsum ceiling cost, timelines, cracks, lighting, site visits and working in occupied villas in Dubai and the UAE." crumbs={crumbs} schema={schema}>
+  <PageHero title="Straight answers before work begins" crumbs={crumbs} />
   <section class="section" style="padding-top:2rem">
     <div class="wrap faq-wrap">
-      <div><p class="label" data-reveal>General</p></div>
+      <div><h2 class="sub" data-reveal>General</h2></div>
       <FaqList faqs={FAQS} />
-      <div class="mt-4"><p class="label" data-reveal>Ceilings &amp; lighting</p></div>
+      <div class="mt-4"><h2 class="sub" data-reveal>Ceilings &amp; lighting</h2></div>
       <FaqList faqs={svcFaqs} open={-1} />
     </div>
   </section>

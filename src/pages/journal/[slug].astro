@@ -25,7 +25,7 @@ const others = POSTS.filter((x) => x.slug !== p.slug);
           </Fragment>
         ))}
         <div class="art-cta" data-reveal>
-          <p class="serif">Planning a ceiling? Send us photos of the room — we'll reply with first thoughts.</p>
+          <p class="serif">Planning a ceiling? Send us photos of the room. We'll reply with first thoughts.</p>
           <a class="btn gold" href={waLink(`Hello TABASSAM, I read "${p.title}" and would like advice on my space.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ask on WhatsApp</a>
         </div>
       </div>
@@ -33,7 +33,7 @@ const others = POSTS.filter((x) => x.slug !== p.slug);
   </article>
   <section class="section on-stone">
     <div class="wrap">
-      <p class="label" data-reveal>Keep reading</p>
+      <h2 class="sub" data-reveal>Keep reading</h2>
       <div class="more mt-2">{others.map((o) => <a href={u(`/journal/${o.slug}/`)} data-reveal><h3>{o.title}</h3><span class="link-u">Read <Icon name="arrow" /></span></a>)}</div>
     </div>
   </section>

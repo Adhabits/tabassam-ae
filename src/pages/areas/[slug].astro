@@ -10,7 +10,7 @@ import { SERVICES } from "../../data/services";
 import { SITE, u, waLink, yearsOfCraft, type ImgKey } from "../../data/site";
 
 export function getStaticPaths() {
-  const imgs: ImgKey[] = ["villa", "hero", "salon", "ceiling", "commercial", "detail"];
+  const imgs: ImgKey[] = ["villa", "living", "entrance", "majlis", "bedroom", "hall"];
   return AREAS.map((a, i) => ({ params: { slug: a.slug }, props: { a, img: imgs[i % imgs.length] } }));
 }
 const { a, img } = Astro.props as { a: Area; img: ImgKey };
@@ -29,7 +29,7 @@ const schema = [
 const others = AREAS.filter((x) => x.slug !== a.slug).slice(0, 8);
 ---
 <Base image={`/og/og-${img}.jpg`} title={title} description={`Gypsum ceilings, concealed lighting and villa interiors in ${a.name}, ${a.emirate}. Site visits, clear quotations and UAE craftsmanship since 2006.`} crumbs={crumbs} schema={schema}>
-  <PageHero label={`${a.emirate} · Area`} title={`Ceilings &amp; interiors in <em>${a.name}.</em>`} lead={a.intro} image={img} crumbs={crumbs} size="compact">
+  <PageHero title={`Gypsum ceilings and interiors in ${a.name}`} lead={a.intro} image={img} crumbs={crumbs} size="compact">
     <div style="margin-top:2rem" data-reveal>
       <a class="btn gold" href={waLink(`Hello TABASSAM, I live in ${a.name} and would like a site visit.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> Book a visit in {a.name}</a>
     </div>
@@ -38,12 +38,12 @@ const others = AREAS.filter((x) => x.slug !== a.slug).slice(0, 8);
   <section class="section">
     <div class="wrap ad-grid">
       <div class="prose">
-        <p class="label" data-reveal>Homes in {a.name}</p>
+        <h2 class="sub" data-reveal>Homes in {a.name}</h2>
         <p class="serif ad-lead" data-reveal>{a.homes}</p>
-        <p data-reveal>Every project begins with a site visit. We measure, check ceiling heights and services, and listen to how you use each room — then return with a clear ceiling and lighting concept, a written scope and a transparent quotation. With {yearsOfCraft()} years of UAE experience, we know how to plan around community rules, AC services and family life.</p>
+        <p data-reveal>Every project begins with a site visit. We measure, check ceiling heights and services, and listen to how you use each room, then return with a clear ceiling and lighting concept, a written scope and a transparent quotation. With {yearsOfCraft()} years of UAE experience, we know how to plan around community rules, AC services and family life.</p>
       </div>
       <div>
-        <p class="label" data-reveal>Most requested here</p>
+        <h2 class="sub" data-reveal>Most requested here</h2>
         <ul class="ticks mt-1" data-reveal>{a.focus.map((f) => <li>{f}</li>)}</ul>
       </div>
     </div>
@@ -51,7 +51,7 @@ const others = AREAS.filter((x) => x.slug !== a.slug).slice(0, 8);
 
   <section class="section on-stone">
     <div class="wrap">
-      <p class="label" data-reveal>Services in {a.name}</p>
+      <h2 class="sub" data-reveal>Services in {a.name}</h2>
       <div class="ad-svcs mt-3">
         {keyServices.map((s) => (
           <a href={u(`/services/${s.slug}/`)} class="ad-svc" data-reveal>
@@ -65,28 +65,28 @@ const others = AREAS.filter((x) => x.slug !== a.slug).slice(0, 8);
 
   <section class="section">
     <div class="wrap">
-      <p class="label" data-reveal>How it works</p>
+      <h2 class="sub" data-reveal>How it works</h2>
       <ol class="ad-steps mt-3">{PROCESS.map((p) => <li data-reveal><span class="num">{p.n}</span><b>{p.t}</b><p>{p.d}</p></li>)}</ol>
     </div>
   </section>
 
   <section class="section on-stone">
     <div class="wrap ad-grid">
-      <div><p class="label" data-reveal>{a.name} — FAQ</p></div>
+      <div><h2 class="sub" data-reveal>Questions from {a.name}</h2></div>
       <FaqList faqs={faqs} />
     </div>
   </section>
 
   <section class="section on-dark">
     <div class="wrap ad-grid">
-      <div><p class="label" data-reveal>Book a visit</p><h2 data-split>Start your {a.name} project.</h2></div>
+      <div><h2 data-split>Book a visit in {a.name}</h2></div>
       <div data-reveal><ContactForm dark /></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="label" data-reveal>Also serving</p>
+      <h2 class="sub" data-reveal>Also serving</h2>
       <ul class="chips mt-2" data-reveal>{others.map((o) => <li><a href={u(`/areas/${o.slug}/`)}>{o.name}</a></li>)}</ul>
     </div>
   </section>

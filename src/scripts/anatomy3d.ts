@@ -121,7 +121,7 @@ export function initAnatomy(section: HTMLElement, { reduce }: { reduce: boolean 
     const focus = st.active < 0 ? -1 : ITEM_TO_LAYER[st.active] ?? -1;
     layers.forEach((l, i) => {
       l.g.position.y = THREE.MathUtils.lerp(l.y0, l.y1, e);
-      const dim = focus < 0 || e < 0.6 ? 1 : i === focus ? 1 : 0.4;
+      const dim = focus < 0 || e < 0.6 ? 1 : i === focus ? 1 : 0.72;
       l.g.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && m !== (ledMat as unknown)) m.opacity += (dim - m.opacity) * 0.25; });
     });
     boards.forEach((m) => m.color.copy(raw).lerp(painted, st.paint));
@@ -144,7 +144,7 @@ export function initAnatomy(section: HTMLElement, { reduce }: { reduce: boolean 
     return;
   }
 
-  // progress comes from the pinned ScrollTrigger created in site.ts
+  // progress is written by the scroll listener in site.ts
   const prog = (section as any).__an as { p: number };
   const sm = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
   const fromProgress = () => {

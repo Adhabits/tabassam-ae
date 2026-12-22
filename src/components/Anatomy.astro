@@ -1,0 +1,46 @@
+---
+// 3D exploded ceiling. Lives on the gypsum ceiling service page; three.js loads only there.
+const layers = [
+  ["Concrete slab", "The structure everything hangs from."],
+  ["Suspension hangers", "Adjustable rods set the exact level."],
+  ["Main channels", "Galvanised steel carries the load."],
+  ["Furring grid", "A tight grid so the board does not sag."],
+  ["Gypsum board", "Moisture-resistant board where kitchens and bathrooms need it."],
+  ["Tape and joints", "Tape and several coats on every joint. This is where cracks are prevented."],
+  ["Cove and LED", "A hidden step for warm 2700–3000K light."],
+  ["Finish", "Sanded, primed, painted and checked under a low-angle light."],
+];
+---
+<section class="anatomy on-deep" data-anatomy aria-labelledby="an-title">
+  <div class="an-pin">
+    <div class="an-grid wrap">
+      <div>
+        <h2 id="an-title">Inside a gypsum ceiling</h2>
+        <ol class="an-list">
+          {layers.map(([t, d], i) => <li data-layer={i}><b>{t}</b><p>{d}</p></li>)}
+        </ol>
+      </div>
+      <div class="an-stage" data-anatomy-stage></div>
+    </div>
+  </div>
+</section>
+<style>
+  .anatomy { position: relative; height: 420vh; }
+  .an-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .an-grid { height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 1rem; padding-block: calc(var(--header-h) + 1rem) 2rem; }
+  .an-list { padding: 0; margin-top: 1.6rem; display: grid; }
+  .an-list li { list-style: none; padding: .6rem 0; opacity: .5; transition: opacity .4s; border-top: 1px solid var(--line-inv); }
+  .an-list b { font-size: 1.05rem; font-weight: 600; }
+  .an-list p { font-size: .95rem; color: rgba(255,255,255,.75); max-height: 0; overflow: hidden; transition: max-height .6s var(--ease); }
+  .an-list li:global(.is-active) { opacity: 1; }
+  .an-list li:global(.is-active) p { max-height: 4rem; }
+  .an-stage { position: relative; min-height: 300px; }
+  .an-stage :global(canvas) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  @media (min-width: 900px) { .an-grid { grid-template-columns: minmax(300px, .8fr) 1.5fr; grid-template-rows: 1fr; align-items: center; } .an-stage { height: 100%; } }
+  @media (max-width: 899px) {
+    .an-list { min-height: 5.6rem; align-content: start; }
+    .an-list li { display: none; }
+    .an-list li:global(.is-active) { display: block; }
+    .an-list:not(:has(li:global(.is-active))) li:first-child { display: block; opacity: 1; }
+  }
+</style>

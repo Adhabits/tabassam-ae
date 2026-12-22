@@ -6,7 +6,6 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
-import Monogram from "../components/Monogram.astro";
 import { SITE, u, waLink } from "../data/site";
 
 interface Crumb { name: string; href: string }
@@ -20,7 +19,6 @@ interface Props {
   schema?: Record<string, unknown>[];
   crumbs?: Crumb[];
   headerTone?: "dark" | "light"; // dark = transparent over a dark hero
-  preload?: boolean;
   published?: string;
 }
 
@@ -28,13 +26,12 @@ const {
   title,
   description = SITE.description,
   image = "/og/og-default.jpg",
-  imageAlt = "TABASSAM Decoration LLC — luxury interiors in Dubai and the UAE",
+  imageAlt = "TABASSAM Decoration LLC, luxury interiors in Dubai and the UAE",
   type = "website",
   noindex = false,
   schema = [],
   crumbs,
   headerTone = "dark",
-  preload = false,
   published,
 } = Astro.props;
 
@@ -107,31 +104,20 @@ const allSchema = [org, website, ...(breadcrumb ? [breadcrumb] : []), ...schema]
 
     <script is:inline>
       document.documentElement.classList.replace("no-js", "js");
-      try { if (sessionStorage.getItem("tb-seen")) document.documentElement.classList.add("no-preload"); } catch (e) {}
     </script>
-    <noscript><style>.js [data-reveal], .js .img-reveal { opacity: 1 !important; transform: none !important; clip-path: none !important; } .preloader { display: none; }</style></noscript>
+    <noscript><style>.js [data-reveal], .js [data-split] { opacity: 1 !important; transform: none !important; }</style></noscript>
     {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body data-header={headerTone}>
     <a href="#main" class="sr-only">Skip to content</a>
-    {preload && (
-      <div class="preloader" aria-hidden="true">
-        <div class="pl-inner">
-          <Monogram class="pl-mono" draw />
-          <div class="pl-year">2006</div>
-          <div class="pl-line"><i></i></div>
-        </div>
-      </div>
-    )}
     <Header tone={headerTone} />
     <main id="main">
       <slot />
     </main>
     <Footer />
     <a class="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Chat with TABASSAM on WhatsApp" data-track="whatsapp-float">
-      <span>Book a site visit</span><i><Icon name="whatsapp" /></i>
+      <Icon name="whatsapp" />
     </a>
-    <div class="cursor" aria-hidden="true"><div class="dot"></div><div class="txt">VIEW</div></div>
     <script>
       import "../scripts/site";
     </script>

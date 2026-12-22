@@ -7,8 +7,8 @@ import { SITE, waLink } from "../data/site";
 const crumbs = [{ name: "Contact", href: "/contact/" }];
 const schema = [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact TABASSAM Decoration LLC" }];
 ---
-<Base title="Contact & Site Visits — TABASSAM Decoration, Dubai & UAE" description="Book a site visit for gypsum ceilings, lighting or villa interiors in Dubai and the UAE. WhatsApp +971 50 530 0753 or send your details." crumbs={crumbs} schema={schema}>
-  <PageHero label="Contact" title="Every exceptional interior begins with <em>a conversation.</em>" lead="Send a few photos and your area on WhatsApp, or use the form. We reply with first thoughts and a visit date." image="hero" crumbs={crumbs} size="compact" />
+<Base title="Contact & Site Visits: TABASSAM Decoration, Dubai & UAE" description="Book a site visit for gypsum ceilings, lighting or villa interiors in Dubai and the UAE. WhatsApp +971 50 530 0753 or send your details." crumbs={crumbs} schema={schema}>
+  <PageHero title="Send us a photo of your room" lead="Use WhatsApp or the form, and add your area. We reply with first thoughts and a visit date." image="living" crumbs={crumbs} size="compact" />
   <section class="section">
     <div class="wrap ct-grid">
       <div class="ct-info">
@@ -36,17 +36,17 @@ const schema = [{ "@context": "https://schema.org", "@type": "ContactPage", name
   .ct-grid { display: grid; gap: 4rem; }
   .ct-grid > * { min-width: 0; }
   @media (min-width: 950px) { .ct-grid { grid-template-columns: 1fr 1.2fr; gap: 7rem; } }
-  .ct-wa { display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem; background: var(--navy); color: var(--paper); transition: background .5s; }
+  .ct-wa { display: flex; align-items: center; gap: 1.2rem; padding: 1.2rem; border-radius: var(--r); background: var(--navy); color: var(--paper); transition: background .5s; }
   .ct-wa:hover { background: var(--navy-2); }
-  .ct-ic { width: 3.4rem; height: 3.4rem; display: grid; place-items: center; background: var(--gold); color: var(--navy); flex: none; }
+  .ct-ic { border-radius: 50%; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; background: var(--gold); color: var(--navy); flex: none; }
   .ct-ic :global(svg) { width: 1.5rem; height: 1.5rem; }
-  .ct-wa small { display: block; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-  .ct-wa b { font-family: var(--serif); font-weight: 500; font-size: clamp(1.2rem, 1rem + 1vw, 1.5rem); }
+  .ct-wa small { display: block; font-size: .88rem; color: var(--gold); }
+  .ct-wa b { font-weight: 600; font-size: 1.15rem; letter-spacing: -.02em; }
   .ct-list { margin: 2.4rem 0; border-top: 1px solid var(--line); }
-  .ct-list div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-  .ct-list dt { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-top: .3rem; }
+  .ct-list div { display: grid; grid-template-columns: 5rem 1fr; gap: .8rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .ct-list dt { font-size: .88rem; color: var(--muted); padding-top: .3rem; }
   .ct-list dd { margin: 0; font-size: 1.02rem; min-width: 0; overflow-wrap: anywhere; }
   .ct-list a:hover { color: var(--gold-deep); }
-  .ct-form { background: var(--paper-2); padding: clamp(1.6rem, 4vw, 3.4rem); }
+  .ct-form { border-radius: var(--r); background: var(--paper-2); padding: clamp(1.6rem, 4vw, 3.4rem); }
   .ct-form h2 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.8rem); margin-bottom: 1.2rem; }
 </style>

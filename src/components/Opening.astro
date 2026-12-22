@@ -1,0 +1,113 @@
+---
+// Homepage opening: scroll builds a villa hall from bare concrete to lights on.
+import Icon from "./Icon.astro";
+import { u, waLink } from "../data/site";
+const S = (slug: string) => u(`/services/${slug}/`);
+const steps = [
+  { rail: "Concrete" },
+  { rail: "Frame", t: "False ceilings", d: "Galvanised channels and a furring grid set the levels before anything is closed.", href: S("false-ceiling-dubai") },
+  { rail: "Gypsum", t: "Gypsum ceilings", d: "Boards close the frame and the tray takes its shape.", href: S("gypsum-ceiling-dubai") },
+  { rail: "Light", t: "Hidden lighting", d: "Warm coves, downlights and linear lines, planned into the ceiling itself.", href: S("lighting-integration") },
+  { rail: "Walls", t: "Plaster and paint", d: "Raw block becomes smooth, warm off-white walls.", href: S("renovation-finishing") },
+  { rail: "Panels", t: "Wall panels", d: "Fluted panels and a lit arch bring the ceiling lines down the wall.", href: S("decorative-wall-panels") },
+  { rail: "Partition", t: "Partitions", d: "A gypsum wall closes the far end, with niches lit from inside.", href: S("partition-works") },
+  { rail: "Fit-out", t: "Interior fit-out", d: "Every trade comes together and the room starts to reflect its own light.", href: S("interior-fit-out-dubai") },
+  { rail: "Lights on", t: "Lights on.", d: "Send three photos of your room and tell us what you have in mind." },
+];
+---
+<section class="open" data-open data-src={u("/build/")} aria-label="A villa hall, built step by step">
+  <div class="open-stage">
+    <div class="open-view">
+      <picture>
+        <source media="(max-width: 760px)" srcset={u("/build/first-m.webp")} />
+        <img src={u("/build/first.webp")} alt="Bare concrete villa hall before any interior work" width="1700" height="956" fetchpriority="high" />
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="open-shade"></div>
+    <div class="open-copy wrap">
+      {steps.map((s, i) => (
+        <div class:list={["os", { "is-on": i === 0, first: i === 0 }]} data-step>
+          {i === 0 ? (<>
+            <h1>Watch a bare villa become a home.</h1>
+            <p>TABASSAM has built gypsum ceilings, hidden lighting and villa interiors across Dubai and the UAE since 2006.</p>
+            <div class="os-act">
+              <a class="btn gold" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+              <span class="os-hint">Scroll to build the room</span>
+            </div>
+          </>) : (<>
+            <h2>{s.t}</h2>
+            <p>{s.d}</p>
+            {s.href
+              ? <a class="link-u" href={s.href}>See the service <Icon name="arrow" /></a>
+              : <a class="btn gold" href={waLink("Hello TABASSAM, here are photos of my room:")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Send photos on WhatsApp</a>}
+          </>)}
+        </div>
+      ))}
+    </div>
+    <div class="open-foot wrap">
+      <div class="open-line"><i data-fill></i></div>
+      <div class="open-marks">
+        {steps.map((s, i) => <button type="button" data-mark aria-current={i === 0 ? "step" : undefined}>{s.rail}</button>)}
+      </div>
+      <div class="open-meta"><span>Design study</span><a href="#services">Skip to services</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .open { position: relative; height: 780vh; background: var(--navy-deep); color: #fff; }
+  .open-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+  .open-view, .open-view picture, .open-view img, .open-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .open-view img { object-fit: cover; object-position: 50% 45%; }
+  .open-view canvas { opacity: 0; }
+  .open.is-live .open-view canvas { opacity: 1; }
+  .open-shade { position: absolute; inset: 0; pointer-events: none; background:
+    radial-gradient(ellipse 62% 82% at 0% 100%, rgba(4,15,34,.9) 0%, rgba(4,15,34,.68) 45%, rgba(4,15,34,0) 100%),
+    linear-gradient(0deg, rgba(4,15,34,.82) 0%, rgba(4,15,34,.5) 13%, rgba(4,15,34,0) 30%),
+    linear-gradient(180deg, rgba(4,15,34,.6) 0%, rgba(4,15,34,0) 17%); }
+  .open-copy { position: absolute; left: 0; right: 0; bottom: calc(100lvh - 100svh + 7.6rem); display: grid; align-items: end; }
+  .os { grid-area: 1 / 1; max-width: 32rem; visibility: hidden; opacity: 0; transform: translateY(18px); transition: opacity .16s linear, transform 0s .2s, visibility 0s .16s; }
+  .os.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity .5s .14s, transform .8s .14s var(--ease), visibility 0s; }
+  .os.first { max-width: 54rem; }
+  .os h1 { font-size: clamp(3.1rem, 1.4rem + 6vw, 7.2rem); line-height: .94; max-width: 12ch; }
+  .os h2 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 4rem); }
+  .os p { margin: 1.1rem 0 1.5rem; max-width: 27rem; font-size: 1.08rem; line-height: 1.55; color: rgba(255,255,255,.86); }
+  .os-act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+  .os-hint { font-size: .95rem; color: rgba(255,255,255,.8); }
+  .open-foot { position: absolute; left: 0; right: 0; bottom: calc(100lvh - 100svh + 1.5rem); display: grid; gap: .7rem; }
+  .open-line { height: 2px; background: rgba(255,255,255,.28); border-radius: 2px; overflow: hidden; }
+  .open-line i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+  .open-marks { display: flex; justify-content: space-between; margin-inline: -.5rem; }
+  .open-marks button { padding: .35rem .5rem; font-size: .86rem; color: rgba(255,255,255,.66); transition: color .3s; }
+  .open-marks button:hover, .open-marks button[aria-current] { color: #fff; }
+  .open-meta { display: flex; justify-content: space-between; font-size: .82rem; color: rgba(255,255,255,.72); }
+  .open-meta a:hover { color: #fff; }
+
+  /* phone: the picture fills the top of the screen and pans; words sit below it, never on it */
+  @media (max-width: 760px) {
+    .open { height: 700svh; }
+    .open-view { bottom: auto; height: 62svh; }
+    .open-shade { background:
+      linear-gradient(180deg, rgba(4,15,34,.6) 0, rgba(4,15,34,0) 7rem),
+      linear-gradient(180deg, rgba(4,15,34,0) 43svh, var(--navy-deep) 62svh); }
+    .open-copy { top: 0; bottom: auto; height: calc(100svh - 4.6rem); }
+    .os h1 { font-size: clamp(2.7rem, 13vw, 3.6rem); }
+    .os h2 { font-size: 2.1rem; }
+    .os p { margin: .7rem 0 1.1rem; font-size: 1rem; }
+    .os.is-on { align-self: end; }
+    .open-foot { top: calc(100svh - 3.4rem); bottom: auto; }
+    .open-marks { display: none; }
+  }
+  /* wide but short (phone on its side) */
+  @media (max-height: 520px) and (min-width: 761px) {
+    .open-marks { display: none; }
+    .open-copy { bottom: 4.6rem; }
+    .os h1 { font-size: 2.8rem; max-width: none; }
+    .os p { margin: .5rem 0 .8rem; font-size: .95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .open { height: 100svh; }
+    .open-foot { display: none; }
+  }
+</style>

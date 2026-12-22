@@ -5,6 +5,8 @@ import Img from "../../components/Img.astro";
 import Icon from "../../components/Icon.astro";
 import FaqList from "../../components/FaqList.astro";
 import ContactForm from "../../components/ContactForm.astro";
+import BathReel from "../../components/BathReel.astro";
+import Anatomy from "../../components/Anatomy.astro";
 import { SERVICES, serviceBySlug, type Service } from "../../data/services";
 import { AREAS } from "../../data/content";
 import { SITE, u, waLink } from "../../data/site";
@@ -28,7 +30,7 @@ const schema = [
 const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai").slice(0, 8);
 ---
 <Base image={`/og/og-${s.image}.jpg`} title={s.seoTitle} description={s.seoDescription} crumbs={crumbs} schema={schema}>
-  <PageHero label={`Service · ${s.group}`} title={s.title} lead={s.lead} image={s.image} crumbs={crumbs}>
+  <PageHero title={s.h1} lead={s.lead} image={s.image} crumbs={crumbs}>
     <div class="ph-cta" data-reveal style="--d:.5s">
       <a class="btn gold" href={waLink(`Hello TABASSAM, I'm interested in ${s.title}. Can we arrange a site visit?`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {s.cta}</a>
     </div>
@@ -37,7 +39,7 @@ const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai").slice(0, 8);
   <section class="section">
     <div class="wrap sv-grid">
       <div class="prose">
-        <p class="label" data-reveal>Overview</p>
+        <h2 class="sub" data-reveal>Overview</h2>
         {s.body.map((p, i) => <p class:list={{ "sv-first serif": i === 0 }} data-reveal>{p}</p>)}
       </div>
       <aside class="sv-aside" data-reveal>
@@ -47,11 +49,14 @@ const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai").slice(0, 8);
     </div>
   </section>
 
+  {s.slug === "renovation-finishing" && <BathReel />}
+  {s.slug === "gypsum-ceiling-dubai" && <Anatomy />}
+
   <section class="section on-dark">
     <div class="wrap">
       <div class="sec-head split">
-        <div><p class="label" data-reveal>Our process</p><h2 data-split>How we deliver <em>{s.title.toLowerCase()}.</em></h2></div>
-        <p class="lead on-dark" data-reveal>Each stage is checked before the next one begins — that is how the finish stays clean for years, not weeks.</p>
+        <div><h2 data-split>How the work runs</h2></div>
+        <p class="lead on-dark" data-reveal>Each stage is checked before the next one begins.</p>
       </div>
       <ol class="sv-steps">
         {s.process.map((p, i) => <li data-reveal style={`--d:${i * 0.06}s`}><span class="num">{String(i + 1).padStart(2, "0")}</span><b>{p}</b></li>)}
@@ -61,10 +66,9 @@ const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai").slice(0, 8);
 
   <section class="section">
     <div class="wrap sv-media-row">
-      <div class="media img-reveal ratio-32" data-parallax><Img k={s.image} sizes="(min-width: 900px) 60vw, 100vw" /></div>
+      <div class="media ratio-32" data-parallax><Img k={s.image} sizes="(min-width: 900px) 60vw, 100vw" /></div>
       <div class="stack">
-        <p class="label" data-reveal>Where</p>
-        <h2 class="sv-h2" data-split>{s.title} across <em>Dubai</em> and the UAE.</h2>
+        <h2 class="sv-h2" data-split>{s.title} across Dubai and the UAE</h2>
         <ul class="chips" data-reveal>{dubaiAreas.map((a) => <li><a href={u(`/areas/${a.slug}/`)}>{a.name}</a></li>)}</ul>
       </div>
     </div>
@@ -72,14 +76,14 @@ const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai").slice(0, 8);
 
   <section class="section on-stone">
     <div class="wrap faq-grid">
-      <div><p class="label" data-reveal>Questions</p><h2 data-split>{s.title}: <em>answered.</em></h2></div>
+      <div><h2 data-split>{s.title}: common questions</h2></div>
       <FaqList faqs={s.faqs} />
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="label" data-reveal>Often combined with</p>
+      <h2 class="sub" data-reveal>Often combined with</h2>
       <div class="rel-grid mt-3">
         {related.map((r) => (
           <a class="rel" href={u(`/services/${r.slug}/`)} data-reveal>
@@ -93,7 +97,7 @@ const dubaiAreas = AREAS.filter((a) => a.emirate === "Dubai").slice(0, 8);
 
   <section class="section on-dark">
     <div class="wrap contact-grid">
-      <div><p class="label" data-reveal>Book a site visit</p><h2 data-split>{s.cta}.</h2><p class="lead on-dark mt-2" data-reveal>Send a few photos and your area. We reply with first thoughts and a visit date.</p></div>
+      <div><h2 data-split>{s.cta}</h2><p class="lead on-dark mt-2" data-reveal>Send a photo of your room and your area. We reply with first thoughts and a visit date.</p></div>
       <div data-reveal><ContactForm dark preset={s.slug} /></div>
     </div>
   </section>
